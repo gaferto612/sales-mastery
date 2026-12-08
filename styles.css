@@ -1080,11 +1080,83 @@ body {
 }
 
 
-/* Spaced-review prompt */
-.review-queue{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:18px 0;padding:18px 20px;border:1px solid var(--line);background:var(--paper-deep);}
-.review-queue strong{display:block;margin-top:4px;font-family:var(--font-display,Georgia,serif);font-size:1.2rem;color:var(--ink);}
+/* Spaced-review prompt (fixed palette tokens) */
+.review-queue{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:18px 0;padding:18px 20px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:4px;background:var(--ink-soft);}
+.review-queue strong{display:block;margin-top:4px;font-family:var(--font-display,Georgia,serif);font-size:1.2rem;color:var(--paper);}
 .review-queue p{margin:6px 0 0;max-width:60ch;color:var(--muted);font-size:.92rem;}
-.review-queue button{flex:0 0 auto;border:1px solid var(--accent);background:transparent;color:var(--accent);padding:10px 14px;border-radius:999px;font:600 .75rem var(--font-mono,monospace);cursor:pointer;}
-.review-queue button:hover{background:var(--accent);color:var(--paper);}
+.review-queue button{flex:0 0 auto;border:1px solid var(--orange);background:transparent;color:var(--orange);padding:10px 14px;border-radius:999px;font:600 .75rem var(--font-mono,monospace);text-transform:uppercase;letter-spacing:.08em;cursor:pointer;transition:.2s;}
+.review-queue button:hover{background:var(--orange);color:#fff;}
 @media (max-width:560px){.review-queue{align-items:flex-start;flex-direction:column}.review-queue button{width:100%}}
+
+/* Grouped sidebar sections (Learn / Apply / Review) */
+.sidebar li.sidebar-group{border-left:none;padding:14px 0 4px 0;font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);font-weight:700}
+.sidebar li.sidebar-group:first-child{padding-top:0}
+
+/* "This is different from..." boundary callout */
+.content .callout.different-from{border-left-color:var(--gold);background:rgba(154,116,22,0.06)}
+.content .callout.different-from .callout-label{color:var(--gold)}
+
+/* Multi-facet index filters, Diagnostic Router, & Spaced-Review Dashboard */
+.facet-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.facet-filter span{display:block;font:11px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.facet-filter select{width:100%;padding:11px 12px;background:var(--ink);color:var(--paper);border:1px solid var(--line);border-radius:3px;font:14px var(--font-body);cursor:pointer}
+.facet-filter select:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.diagnostic-router,.review-dashboard{margin-top:20px;padding:20px 22px;background:var(--ink);border:1px solid var(--line);border-radius:4px}
+.diagnostic-router summary,.review-dashboard summary{cursor:pointer;font-family:var(--font-display);font-size:20px;font-weight:500;color:var(--paper);list-style:none;display:flex;justify-content:space-between;align-items:center}
+.diagnostic-router summary::after,.review-dashboard summary::after{content:'+';font-family:var(--font-mono);color:var(--orange)}
+.diagnostic-router[open] summary::after,.review-dashboard[open] summary::after{content:'−'}
+.diagnostic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.diagnostic-grid label span{display:block;font:11px var(--font-mono);text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.diagnostic-grid select{width:100%;padding:10px;border:1px solid var(--line);background:var(--ink-soft);color:var(--paper);border-radius:3px;font:14px var(--font-body)}
+.diagnostic-output{padding:14px 16px;background:var(--ink-soft);border-left:3px solid var(--orange);border-radius:3px;margin-top:12px}
+.diagnostic-output p{margin:4px 0 10px;font-size:15px}
+.lab-btn{border:1px solid var(--orange);background:transparent;color:var(--orange);font:600 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:10px 14px;border-radius:3px;cursor:pointer;transition:.2s}
+.lab-btn.primary{background:var(--orange);color:#fff}
+.lab-btn:hover{background:var(--orange);color:#fff}
+.review-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:16px 0}
+.review-item{padding:14px;border:1px solid var(--line);background:var(--ink-soft);border-radius:4px}
+.review-item strong{display:block;margin-bottom:4px}
+.review-item small{display:block;color:var(--muted);font-family:var(--font-mono);font-size:11px;margin-bottom:10px}
+.interleaved-box,.transfer-box{margin-top:16px;padding:16px;border:1px solid var(--line);background:var(--ink-soft);border-radius:4px}
+.interleaved-box h4,.transfer-box h4{margin:0 0 8px;font-family:var(--font-display);font-size:18px}
+.interleaved-options{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.interleaved-options label{display:flex;gap:10px;align-items:flex-start;padding:10px;background:var(--ink);border:1px solid var(--line);border-radius:3px;cursor:pointer;font-size:14px}
+
+/* Interactive Rubric Self-Grader */
+.rubric-grader{background:var(--ink-soft);border:1px solid var(--line);border-radius:4px;padding:24px;margin:20px 0}
+.rubric-grader-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.rubric-grader-head h3{margin:0;font-family:var(--font-display);font-size:22px}
+.rubric-score-badge{font:600 12px var(--font-mono);color:var(--orange);padding:5px 10px;border:1px solid var(--orange);border-radius:999px;background:var(--ink)}
+.rubric-dim{padding:14px;background:var(--ink);border:1px solid var(--line);border-radius:4px;margin-bottom:12px}
+.rubric-dim-title{font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rubric-dim-target{font-size:13px;color:var(--muted);margin-bottom:10px;line-height:1.45}
+.rubric-choices{display:flex;gap:8px;flex-wrap:wrap}
+.rubric-choice{border:1px solid var(--line);background:var(--ink-soft);color:var(--paper);padding:7px 12px;border-radius:3px;font:600 11px var(--font-mono);cursor:pointer;text-transform:uppercase;letter-spacing:.06em}
+.rubric-choice[aria-pressed="true"][data-score="0"]{border-color:var(--red);background:rgba(168,57,47,0.12);color:var(--red)}
+.rubric-choice[aria-pressed="true"][data-score="1"]{border-color:var(--gold);background:rgba(154,116,22,0.14);color:var(--gold)}
+.rubric-choice[aria-pressed="true"][data-score="2"]{border-color:var(--green);background:rgba(45,122,79,0.14);color:var(--green)}
+.rubric-feedback-box{margin-top:14px;padding:14px 16px;border-left:3px solid var(--gold);background:var(--ink);font-size:14px;line-height:1.5}
+
+/* Module 39 Interactive Forecast Calibration Lab */
+.calibration-lab{background:var(--ink-soft);border:1px solid var(--line);border-radius:4px;padding:24px;margin:24px 0}
+.calibration-deal{background:var(--ink);border:1px solid var(--line);border-radius:4px;padding:18px;margin-bottom:14px}
+.calibration-deal h4{margin:0 0 6px;font-family:var(--font-display);font-size:20px}
+.calibration-deal p{margin:0 0 12px;font-size:14px;color:var(--cream);line-height:1.55}
+.calibration-inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prob-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.prob-pill{border:1px solid var(--line);background:var(--ink-soft);color:var(--paper);padding:7px 12px;border-radius:3px;font:600 12px var(--font-mono);cursor:pointer}
+.prob-pill[aria-pressed="true"]{border-color:var(--orange);background:var(--orange);color:#fff}
+.calibration-inputs select,.calibration-inputs input{width:100%;padding:9px 10px;border:1px solid var(--line);background:var(--ink-soft);color:var(--paper);border-radius:3px;font:13px var(--font-body);margin-top:6px}
+.calibration-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.calibration-result{margin-top:18px}
+.calibration-summary{padding:18px;background:var(--ink);border:2px solid var(--orange);border-radius:4px;margin-bottom:14px}
+
+/* Dual action buttons in learning-actions */
+.learning-actions{flex-wrap:wrap}
+.learning-actions .mark-read,.learning-actions .complete-practice,.learning-actions .record-demonstration{border:1px solid var(--orange);background:transparent;color:var(--orange);font:600 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:11px 14px;border-radius:3px;cursor:pointer;transition:.2s}
+.learning-actions .mark-read:hover,.learning-actions .complete-practice:hover,.learning-actions .record-demonstration:not(:disabled):hover{background:var(--orange);color:#fff}
+.learning-actions .record-demonstration:disabled{opacity:.45;cursor:not-allowed;border-color:var(--line);color:var(--muted)}
+
+@media(max-width:900px){.facet-filters,.diagnostic-grid,.calibration-inputs{grid-template-columns:1fr}}
+
 

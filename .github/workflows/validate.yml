@@ -1,0 +1,28 @@
+name: Build and Validate Curriculum
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build static distribution
+        run: npm run build
+
+      - name: Run course validation and state tests
+        run: npm run validate
+
+      - name: Verify public counts consistency
+        run: node tools/check-public-counts.mjs

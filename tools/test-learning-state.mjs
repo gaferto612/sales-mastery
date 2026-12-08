@@ -104,9 +104,34 @@ assert(reopened.status === 'skill_demonstrated', 'Reopening a completed module r
 assert(reopened.knowledgeCheck.passed === true, 'Reopening a completed module discarded knowledge-check state');
 assert(reopened.practice.selfAssessed === true, 'Reopening a completed module discarded practice state');
 
+// Scheduled & due spaced reviews must never throw on reopen (regression check).
+const reviewCheck = run(
+  {
+    salesMasteryReviews: {
+      '01': { count: 1, dueAt: new Date(Date.now() + 86400000).toISOString() },
+      '02': { count: 2, dueAt: new Date(Date.now() - 86400000).toISOString() },
+    },
+    salesMasteryLearningState: {
+      version: 3,
+      modules: {
+        '01': {
+          status: 'practice_completed',
+          lessonRead: true,
+          knowledgeCheck: { passed: true, score: 4, total: 4, attempts: 1 },
+          practice: { completed: true, selfAssessed: false, rubric: { Accuracy: 2 } },
+        },
+      },
+    },
+  },
+  '/module-01.html'
+);
+assert(reviewCheck.salesMasteryReviews['01'].count === 1, 'Scheduled review entry was lost');
+assert(reviewCheck.salesMasteryLearningState.modules['01'].practice.rubric.Accuracy === 2, 'Rubric self-score was lost on reopen');
+
 console.log(JSON.stringify({
   migration: 'pass',
   openingBehavior: 'pass',
   noRegressionOnReopen: 'pass',
   preservedUserData: 'pass',
+  reviewAndRubricRegression: 'pass',
 }, null, 2));

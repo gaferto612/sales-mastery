@@ -422,11 +422,14 @@
   }
   [dir="rtl"] .modules-grid .mod-card:hover .mod-arrow { transform: translateX(-5px); }
   @media (max-width: 560px) {
-    .modules-grid .mod-card { min-height: 260px; padding: 28px 22px 22px; }
-    .modules-grid .mod-title { font-size: 25px; }
+    .modules-grid { gap: 12px; }
+    .modules-grid .mod-card { min-height: auto; padding: 20px 18px 18px; gap: 12px; }
+    .modules-grid .mod-title { font-size: 22px; }
+    .modules-grid .mod-desc { padding: 11px 13px; font-size: 13.5px; }
     .modules-grid .mod-num {
-      max-width: calc(100% - 96px);
-      font-size: 12px;
+      max-width: calc(100% - 88px);
+      font-size: 11.5px;
+      padding: 7px 10px;
     }
   }
 </style>
@@ -874,8 +877,8 @@
     </a>
     <a href="case-studies.html" class="mod-card">
       <div class="mod-num">— Examples</div>
-      <div class="mod-title">17 real-world case studies</div>
-      <div class="mod-desc">Broken-down stories of deals won and lost. Lessons mapped to modules.</div>
+      <div class="mod-title">17 case studies &amp; realistic scenarios</div>
+      <div class="mod-desc">Real, composite, and illustrative breakdowns of deals won, stalled, and lost — mapped to modules.</div>
       <div class="mod-arrow">→</div>
     </a>
   </div>

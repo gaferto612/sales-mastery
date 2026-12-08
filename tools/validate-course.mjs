@@ -95,6 +95,14 @@ for (const module of modules) {
   assert(/class="mechanism"/.test(html), `${file} states a failure mode without naming its mechanism`);
   assert(html.includes('Artifact quality rubric'), `${file} has no artifact quality rubric`);
   assert(/class="artifact-rubric"/.test(html), `${file} rubric is not in the gradeable table wrapper`);
+  assert(html.includes('id="further-reading"'), `${file} is missing the further-reading section`);
+  if (['20', '21', '22', '27', '28', '29', '30'].includes(module.id)) {
+    assert(html.includes('id="when-not-to-use"'), `${file} (Level 6 contested lens) is missing a "When not to use this" section`);
+    assert(html.includes('optional-lens-banner'), `${file} (Level 6 contested lens) is missing the optionality prerequisite banner`);
+  }
+  if (module.id === '39') {
+    assert(html.includes('id="forecastCalibrationLab"'), `${file} is missing the interactive Forecast Calibration Lab`);
+  }
   const words = html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
   assert(words >= MIN_MODULE_WORDS, `${file} is below the depth floor (${words} words, minimum ${MIN_MODULE_WORDS})`);
   if (module.id < stats.modules - 1) {

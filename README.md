@@ -2,7 +2,7 @@
 
 A practical, opinionated curriculum on selling — online, offline, B2B, psychology, copywriting, negotiation, retention, and the ethics of the craft.
 
-**43 modules · 6 competency levels · 5 role-based paths · 20 drills · 4 capstones · 17 case studies · 172 applied assessment questions · 149,000+ words**
+**43 modules · 6 competency levels · 5 role-based paths · 20 drills · 4 capstones · 17 case studies &amp; realistic scenarios · 172 applied assessment questions · 196,000+ words**
 
 ---
 
@@ -60,8 +60,9 @@ Otherwise, clone the repo and open `index.html` in a browser for source-level br
 
 Plus:
 
-- **Learning paths** — Core Seller, B2C & Retail, B2B & Enterprise, Founder & SaaS, and Sales Leader
-- **Applied knowledge checks** — four scenario-based assessment questions in every module, plus a progressive-disclosure retrieval check inside each lesson
+- **Learning paths &amp; multi-facet filters** — Core Seller, B2C &amp; Retail, B2B &amp; Enterprise, Founder &amp; SaaS, and Sales Leader, filterable by level, track (core vs. optional lens), status, and diagnostic entry routing
+- **Applied knowledge checks &amp; rubric self-grading** — four scenario-based assessment questions in every module, interactive dimension-level rubric scoring, and a progressive-disclosure retrieval check inside each lesson
+- **Spaced review &amp; labs** — 1–3–7–21 day review scheduling, interleaved cross-level retrieval, and an interactive Brier-score forecast calibration lab in Module 39
 - **Private study tools** — device-local notes, bookmarks, and progress
 - **Exercises** — 20 drills tied to the modules
 - **Capstones** — four role-based projects with a shared scoring rubric
@@ -172,10 +173,10 @@ python3 -m http.server 8000
 
 ## Design notes
 
-- Dark editorial aesthetic (navy + cream + orange accent)
+- Warm editorial paper palette (`#faf6ec` paper background + `#1a1410` ink text + `#c8431a` orange &amp; `#9a7416` gold accents)
 - Typography: Fraunces (display), Inter (body), JetBrains Mono (labels) — all from Google Fonts
 - Chart.js loaded from CDN for the interactive charts
-- Small static build pipeline; no application framework or runtime dependency bundle
+- Small static build pipeline (`npm run build`) and automated GitHub Actions validation workflow (`.github/workflows/validate.yml`)
 
 ---
 

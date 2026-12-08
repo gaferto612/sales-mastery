@@ -576,3 +576,11 @@ drills, 4 capstones, 17 cases, 43 research notes, 149,854 module words.
 - Replaced two unsupported exact research statistics with bounded, evidence-appropriate language.
 - Qualified trigger-event guidance so signals are treated as hypotheses, not guarantees.
 - Updated README instructions and case-study wording to match the current build pipeline.
+
+## 2026-12-08 — Track 2 & Track 3 full curriculum + product upgrade
+- Completed `further-reading` sections in Modules 00, 21, 25, and 26 (all 43 modules now carry academic references).
+- Added explicit optionality banners and "When not to use this" sections across all Level 6 contested lens modules (20–22, 27–30).
+- Added explicit "This is different from…" boundary callouts across discovery, qualification, negotiation, procurement, retention, account strategy, and forecasting clusters (`06`, `08`, `11`, `23`, `24`, `33`, `35`, `39`).
+- Implemented R&D Roadmap lessons: reflective listening & conversational adaptation (`module-33.html`), post-sale value review & Customer Success loop (`module-11.html`), organizational incentive & quota-pressure audits (`module-12.html`, `module-41.html`), and interactive Forecast Calibration Lab with Brier scoring (`module-39.html`).
+- Fixed PR #19 spaced-review `ReferenceError` and `.review-queue` CSS variable contrast issues in `learning.js` and `styles.css`.
+- Added interactive dimension-level rubric self-grading inside modules, multi-facet index filters (level, track, status, review-due), diagnostic entry router, spaced-review & interleaved retrieval dashboard, grouped sidebar navigation (`Learn / Apply / Review`), mobile card density improvements, and `.github/workflows/validate.yml` CI.

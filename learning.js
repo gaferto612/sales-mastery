@@ -9,7 +9,13 @@ const byId=id=>modules.find(item=>item.id===id);
 const bookmarks=()=>read('salesMasteryBookmarks',[]);
 const notes=()=>read('salesMasteryNotes',{});
 const reviews=()=>read('salesMasteryReviews',{});
-function reviewStatus(id){const r=reviews()[id]||{count:0,dueAt:null};if(!r.dueAt)return {count:r.count||0,dueAt:null,due:false,label:'Not scheduled'};const due=new Date(r.dueAt)<=new Date();return {count:r.count||0,dueAt:r.dueAt,due,label:due?'Due now':Due }}
+function reviewStatus(id){
+  const r=reviews()[id]||{count:0,dueAt:null};
+  if(!r.dueAt)return {count:r.count||0,dueAt:null,due:false,label:'Not scheduled'};
+  const dueDate=new Date(r.dueAt);
+  const due=dueDate<=new Date();
+  return {count:r.count||0,dueAt:r.dueAt,due,label:due?'Due now':`Next: ${dueDate.toLocaleDateString()}`};
+}
 function recordReview(id){const all=reviews(),r=all[id]||{count:0},intervals=[1,3,7,21];r.count=Math.min((r.count||0)+1,intervals.length);r.dueAt=new Date(Date.now()+intervals[r.count-1]*86400000).toISOString();all[id]=r;write('salesMasteryReviews',all);return reviewStatus(id)}
 
 const STATUS_LEVELS = {
@@ -189,27 +195,81 @@ function researchNote(item){
   article.appendChild(section)
 }
 
+function parseRubricDimensions(){
+  return [...document.querySelectorAll('.artifact-rubric tbody tr')].map(row=>{
+    const cells=[...row.querySelectorAll('td,th')];
+    return {
+      dimension:(cells[0]?.textContent||'').trim(),
+      weak:(cells[1]?.textContent||'').trim(),
+      strong:(cells.at(-1)?.textContent||'').trim()
+    };
+  }).filter(entry=>entry.dimension);
+}
+
 function studyTools(item){
   const article=document.querySelector('article.content');if(!article||document.querySelector('.study-tools'))return;
-  const savedNotes=notes()[item.id]||'',state=moduleState(item.id),review=reviewStatus(item.id),questions=assessments[item.id]||[{prompt:item.check[0],options:item.check[1],answer:item.check[2],explanation:item.check[3]}],section=document.createElement('section');
+  const savedNotes=notes()[item.id]||'',state=moduleState(item.id),review=reviewStatus(item.id),questions=assessments[item.id]||[{prompt:item.check[0],options:item.check[1],answer:item.check[2],explanation:item.check[3]}],rubricDims=parseRubricDimensions(),section=document.createElement('section');
   const questionMarkup=questions.map((question,qIndex)=>`<fieldset class="checkpoint-question"><legend>${qIndex+1}. ${question.prompt}</legend>${question.options.map((option,oIndex)=>`<label><input type="radio" name="checkpoint-${item.id}-${qIndex}" value="${oIndex}"><span>${option}</span></label>`).join('')}<p class="question-feedback" role="status"></p></fieldset>`).join('');
+  const savedRubric=state.practice?.rubric||{};
+  const rubricMarkup=rubricDims.length?`<div class="rubric-grader" id="rubricGrader"><div class="rubric-grader-head"><div><span class="section-kicker">Rubric self-evaluation</span><h3>Grade your artifact by dimension</h3></div><span class="rubric-score-badge" id="rubricScoreBadge">0 / ${rubricDims.length*2}</span></div>${rubricDims.map((dim,idx)=>`<div class="rubric-dim" data-dim="${dim.dimension.replace(/"/g,'&quot;')}"><div class="rubric-dim-title"><span>${idx+1}. ${dim.dimension}</span></div><div class="rubric-dim-target"><strong>Strong standard:</strong> ${dim.strong}</div><div class="rubric-choices">${[['0','Weak'],['1','Developing'],['2','Strong']].map(([val,label])=>`<button type="button" class="rubric-choice" data-score="${val}" aria-pressed="${String(savedRubric[dim.dimension]===Number(val))}">${label} (${val})</button>`).join('')}</div></div>`).join('')}<div class="rubric-feedback-box" id="rubricFeedbackBox" role="status" aria-live="polite">Score each dimension honestly against your written or recorded artifact before marking skill demonstration.</div></div>`:'';
   section.className='study-tools';section.id='practice-checkpoint';
-  section.innerHTML=`<div class="section-kicker">Apply and retrieve</div><h2>Learning record</h2><p class="learning-state-summary" role="status" aria-live="polite">${statusOf(item.id)}</p><div class="review-queue" role="status"><div><span class="section-kicker">Spaced review</span><strong>Review scheduled</strong><p>Recall the model without notes, then apply it to a different situation. Reviews use 1, 3, 7, and 21-day intervals.</p></div><button type="button" class="record-review">Record review</button></div><div class="checkpoint"><div class="checkpoint-set">${questionMarkup}</div><button type="button" class="check-answer">Check answers</button><p class="checkpoint-feedback ${state.knowledgeCheck.passed?'correct':''}" role="status" aria-live="polite">${state.knowledgeCheck.passed?`✓ Knowledge check passed · ${state.knowledgeCheck.score}/${questions.length}`:''}</p></div><div class="study-notes"><label for="module-notes"><span class="section-kicker">Private study notes</span><strong>Capture evidence, questions, and your next experiment.</strong></label><textarea id="module-notes" rows="7" placeholder="What will you apply? What evidence will tell you it worked?">${savedNotes.replace(/</g,'&lt;')}</textarea><p class="save-status" role="status" aria-live="polite">Saved on this device.</p></div><div class="mastery-action learning-actions"><div><span class="section-kicker">Module status</span><h3>Record separate evidence of learning.</h3><p><small>Practice and demonstration are self-assessed unless a teacher, manager, or peer reviews the artifact.</small></p></div><button type="button" class="mark-read">${state.lessonRead?'✓ Lesson read':'Mark lesson as read'}</button><button type="button" class="complete-practice">${state.practice.completed?'✓ Practice completed':'Mark practice completed'}</button><button type="button" class="record-demonstration" ${state.practice.completed?'':'disabled'}>${state.practice.selfAssessed?'✓ Skill self-assessed':'Self-assess skill demonstration'}</button></div>`;
+  section.innerHTML=`<div class="section-kicker">Apply and retrieve</div><h2>Learning record</h2><p class="learning-state-summary" role="status" aria-live="polite">${statusOf(item.id)}</p><div class="review-queue" role="status"><div><span class="section-kicker">Spaced review · Step ${review.count}/4</span><strong class="review-status-title">${review.label}</strong><p>Recall the model without notes, then apply it to a different industry or motion. Reviews schedule at 1, 3, 7, and 21-day intervals.</p></div><button type="button" class="record-review">${review.count&&!review.due?'Log next review':'Schedule review'}</button></div><div class="checkpoint"><div class="checkpoint-set">${questionMarkup}</div><button type="button" class="check-answer">Check answers</button><p class="checkpoint-feedback ${state.knowledgeCheck.passed?'correct':''}" role="status" aria-live="polite">${state.knowledgeCheck.passed?`✓ Knowledge check passed · ${state.knowledgeCheck.score}/${questions.length}`:''}</p></div><div class="study-notes"><label for="module-notes"><span class="section-kicker">Private study notes</span><strong>Capture evidence, questions, and your next experiment.</strong></label><textarea id="module-notes" rows="7" placeholder="What will you apply? What evidence will tell you it worked?">${savedNotes.replace(/</g,'&lt;')}</textarea><p class="save-status" role="status" aria-live="polite">Saved on this device.</p></div>${rubricMarkup}<div class="mastery-action learning-actions"><div><span class="section-kicker">Module status</span><h3>Record separate evidence of learning.</h3><p><small>Practice and demonstration are self-assessed unless a teacher, manager, or peer reviews the artifact.</small></p></div><button type="button" class="mark-read">${state.lessonRead?'✓ Lesson read':'Mark lesson as read'}</button><button type="button" class="complete-practice">${state.practice.completed?'✓ Practice completed':'Mark practice completed'}</button><button type="button" class="record-demonstration" ${state.practice.completed?'':'disabled'}>${state.practice.selfAssessed?'✓ Skill self-assessed':'Self-assess skill demonstration'}</button></div>`;
   article.appendChild(section);
   
-  const feedback=section.querySelector('.checkpoint-feedback'),summary=section.querySelector('.learning-state-summary'),reviewButton=section.querySelector('.record-review'),readButton=section.querySelector('.mark-read'),practiceButton=section.querySelector('.complete-practice'),demonstrationButton=section.querySelector('.record-demonstration');
+  const feedback=section.querySelector('.checkpoint-feedback'),summary=section.querySelector('.learning-state-summary'),reviewButton=section.querySelector('.record-review'),reviewTitle=section.querySelector('.review-status-title'),reviewKicker=section.querySelector('.review-queue .section-kicker'),readButton=section.querySelector('.mark-read'),practiceButton=section.querySelector('.complete-practice'),demonstrationButton=section.querySelector('.record-demonstration');
+
+  const updateRubricSummary=()=>{
+    if(!rubricDims.length)return;
+    const currentRubric=moduleState(item.id).practice?.rubric||{};
+    const scored=rubricDims.filter(d=>Number.isInteger(currentRubric[d.dimension]));
+    const total=scored.reduce((acc,d)=>acc+currentRubric[d.dimension],0);
+    const max=rubricDims.length*2;
+    const pct=max?Math.round((total/max)*100):0;
+    const badge=section.querySelector('#rubricScoreBadge'),box=section.querySelector('#rubricFeedbackBox');
+    if(badge)badge.textContent=`${total} / ${max} (${pct}%)`;
+    if(!box)return;
+    if(scored.length<rubricDims.length){
+      box.textContent=`Scored ${scored.length} of ${rubricDims.length} dimensions. Score every dimension to see targeted revision advice.`;
+      return;
+    }
+    const gaps=rubricDims.filter(d=>currentRubric[d.dimension]<2);
+    if(!gaps.length){
+      box.innerHTML=`<strong>All ${rubricDims.length} dimensions met the Strong standard (${pct}%).</strong> Verify one piece of customer or peer evidence before marking skill demonstration.`;
+    }else{
+      box.innerHTML=`<strong>${pct}% self-score.</strong> Tighten before moving on: ${gaps.map(g=>`<em>${g.dimension}</em> (${g.strong})`).join(' · ')}`;
+    }
+  };
+
+  section.querySelectorAll('.rubric-dim').forEach(dimEl=>{
+    const dimName=dimEl.dataset.dim;
+    dimEl.querySelectorAll('.rubric-choice').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const score=Number(btn.dataset.score);
+        updateModule(item.id,m=>{
+          m.practice.rubric=m.practice.rubric||{};
+          m.practice.rubric[dimName]=score;
+        });
+        dimEl.querySelectorAll('.rubric-choice').forEach(other=>other.setAttribute('aria-pressed',String(other===btn)));
+        updateRubricSummary();
+      });
+    });
+  });
+  updateRubricSummary();
   
   const refresh=()=>{
     const next=moduleState(item.id);
     summary.textContent=statusOf(item.id);
-    const nextReview=reviewStatus(item.id); reviewButton.textContent=nextReview.due?'Record review':'Review scheduled';
+    const nextReview=reviewStatus(item.id);
+    if(reviewTitle)reviewTitle.textContent=nextReview.label;
+    if(reviewKicker)reviewKicker.textContent=`Spaced review · Step ${nextReview.count}/4`;
+    reviewButton.textContent=nextReview.count&&!nextReview.due?'Log next review':'Schedule review';
     readButton.textContent=next.lessonRead?'✓ Lesson read':'Mark lesson as read';
     practiceButton.textContent=next.practice.completed?'✓ Practice completed':'Mark practice completed';
     demonstrationButton.disabled=!next.practice.completed;
     demonstrationButton.textContent=next.practice.selfAssessed?'✓ Skill self-assessed':'Self-assess skill demonstration';
   };
   
-  reviewButton.addEventListener('click',()=>{recordReview(item.id);reviewButton.textContent='Review scheduled'});
+  reviewButton.addEventListener('click',()=>{recordReview(item.id);refresh();});
 
   section.querySelector('.check-answer').addEventListener('click',()=>{
     let score=0,answered=0;
@@ -257,7 +317,16 @@ function studyTools(item){
   
   demonstrationButton.addEventListener('click',()=>{
     const next = moduleState(item.id);
-    if(!next.practice.selfAssessed && !confirm('Record skill demonstration only after reviewing the completed artifact against the module rubric. Continue?')) return;
+    if(!next.practice.selfAssessed){
+      const currentRubric=next.practice?.rubric||{};
+      const scoredCount=rubricDims.filter(d=>Number.isInteger(currentRubric[d.dimension])).length;
+      if(rubricDims.length&&scoredCount<rubricDims.length){
+        alert(`Please score all ${rubricDims.length} dimensions in the Rubric self-evaluation card above before recording skill demonstration.`);
+        section.querySelector('#rubricGrader')?.scrollIntoView({behavior:'smooth',block:'center'});
+        return;
+      }
+      if(!confirm('Record skill demonstration after verifying your scored rubric against the artifact?')) return;
+    }
     updateModule(item.id, m => {
       m.practice.selfAssessed = !m.practice.selfAssessed;
     });
@@ -278,15 +347,48 @@ function studyTools(item){
   });
 }
 
-function sidebar(){const aside=document.querySelector('.sidebar');if(!aside||aside.querySelector('.toc-toggle'))return;const title=aside.querySelector('.sidebar-title'),list=aside.querySelector('ul');if(!title||!list)return;const button=document.createElement('button');button.className='toc-toggle';button.type='button';button.textContent='In this module';button.setAttribute('aria-expanded','false');list.id||='module-contents';button.setAttribute('aria-controls',list.id);aside.insertBefore(button,title);title.classList.add('desktop-toc-title');button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!open));aside.classList.toggle('toc-open',!open)})}
+const OPTIONAL_LENSES=new Set(['20','21','22','27','28','29','30']);
+const moduleLevel=id=>levels.find(level=>level.modules.includes(id))||null;
+
+function groupSidebarList(list){
+  if(!list||list.querySelector('.sidebar-group'))return;
+  const items=[...list.children].filter(node=>node.tagName==='LI');
+  if(items.length<4)return;
+  const classify=href=>{
+    if(['#brayford','#execution','#failure-mode','#when-not-to-use','#practice','#calibration-lab','#incentive-audit'].includes(href))return 'Apply';
+    if(['#knowledge-check','#conclusion','#further-reading','#research-note','#practice-checkpoint','#field-checklist'].includes(href))return 'Review';
+    return 'Learn';
+  };
+  const buckets={Learn:[],Apply:[],Review:[]};
+  items.forEach(li=>{
+    const href=li.querySelector('a')?.getAttribute('href')||'';
+    buckets[classify(href)].push(li);
+  });
+  list.innerHTML='';
+  ['Learn','Apply','Review'].forEach(group=>{
+    if(!buckets[group].length)return;
+    const heading=document.createElement('li');
+    heading.className='sidebar-group';
+    heading.textContent=group;
+    list.appendChild(heading);
+    buckets[group].forEach(li=>list.appendChild(li));
+  });
+}
+
+function sidebar(){const aside=document.querySelector('.sidebar');if(!aside||aside.querySelector('.toc-toggle'))return;const title=aside.querySelector('.sidebar-title'),list=aside.querySelector('ul');if(!title||!list)return;groupSidebarList(list);const button=document.createElement('button');button.className='toc-toggle';button.type='button';button.textContent='In this module';button.setAttribute('aria-expanded','false');list.id||='module-contents';button.setAttribute('aria-controls',list.id);aside.insertBefore(button,title);title.classList.add('desktop-toc-title');button.addEventListener('click',()=>{const open=button.getAttribute('aria-expanded')==='true';button.setAttribute('aria-expanded',String(!open));aside.classList.toggle('toc-open',!open)})}
 
 function decorateCards(){
   document.querySelectorAll('.mod-card').forEach(card=>{
     const id=(card.getAttribute('href')?.match(/module-(\d+)\.html/)||[])[1],item=byId(id);
     if(!item)return;
+    const lvl=moduleLevel(id),rev=reviewStatus(id),st=moduleState(id);
     card.dataset.module=id;
     card.dataset.paths=item.paths.join(' ');
-    card.dataset.search=`${item.title} ${item.objectives.join(' ')} ${item.paths.join(' ')}`.toLowerCase();
+    card.dataset.level=lvl?lvl.id:'';
+    card.dataset.track=OPTIONAL_LENSES.has(id)?'optional':'core';
+    card.dataset.status=st.status;
+    card.dataset.reviewDue=rev.due?'true':'false';
+    card.dataset.search=`${item.title} ${item.objectives.join(' ')} ${item.paths.join(' ')} ${lvl?.title||''}`.toLowerCase();
     
     // Check if progress is advanced enough to show completed UI style
     card.classList.toggle('completed', practiced(id));
@@ -298,7 +400,7 @@ function decorateCards(){
       status.className='state-tag';
       card.querySelector('.card-tags')?.appendChild(status);
     }
-    status.textContent=statusOf(id);
+    status.textContent=rev.due?`${statusOf(id)} · Review due`:statusOf(id);
   });
 }
 
@@ -325,19 +427,89 @@ function homeProgress(path='all'){
 
 function balanceModuleGrids(){document.querySelectorAll('.modules-grid').forEach(grid=>{const cards=[...grid.querySelectorAll('.mod-card')],visible=cards.filter(card=>!card.hidden);cards.forEach(card=>card.classList.remove('grid-wide'));if(visible.length%2===1)visible.at(-1)?.classList.add('grid-wide')})}
 
+function renderDiagnosticRouter(nav,onApplyRoute){
+  const routes={
+    b2c:{path:'b2c',seq:['00','01','04','03','09','11'],note:'Prioritize consumer conversion clarity, respectful in-person/online openers, objection diagnosis, and retention.'},
+    founder:{path:'founder',seq:['00','31','32','16','17','05'],note:'Start with voice-of-customer evidence, narrow ICP positioning, and paid design partnerships before scaling outbound.'},
+    enterprise:{path:'enterprise',seq:['00','33','06','34','36','38'],note:'Focus on causal discovery, buying-group alignment, finance-ready business cases, and procurement/security readiness.'},
+    leader:{path:'leader',seq:['00','18','39','41','35','12'],note:'Build buyer-evidence stage gates, forecast calibration, structured work-sample hiring, and ethical compensation controls.'},
+    core:{path:'core',seq:['00','01','02','12','33','08'],note:'Master universal selling judgment, ethical guardrails, diagnostic discovery, and principled negotiation.'}
+  };
+  const router=document.createElement('details');
+  router.className='diagnostic-router';
+  router.innerHTML=`<summary>Diagnostic entry router · Get your minimum viable sequence</summary><div class="diagnostic-grid"><label><span>Your selling motion</span><select id="diagRole"><option value="core">General / Cross-functional seller</option><option value="b2c">B2C, retail, or e-commerce</option><option value="founder">Founder / early-stage SaaS</option><option value="enterprise">B2B / Enterprise account executive</option><option value="leader">Sales manager / RevOps / Enablement</option></select></label><label><span>Biggest bottleneck today</span><select id="diagBottleneck"><option value="discovery">Qualification &amp; discovery depth</option><option value="pipeline">Forecasting, territory, or hiring system</option><option value="closing">Stalled deals, pricing, or procurement</option><option value="retention">Churn &amp; post-sale value realization</option></select></label><label><span>Core evidence background</span><select id="diagExp"><option value="new">New to evidence-based selling</option><option value="experienced">Experienced — audit habits &amp; gaps</option></select></label></div><div class="diagnostic-output" id="diagOutput"></div>`;
+  nav.appendChild(router);
+  const roleEl=router.querySelector('#diagRole'),bottleEl=router.querySelector('#diagBottleneck'),expEl=router.querySelector('#diagExp'),outEl=router.querySelector('#diagOutput');
+  const update=()=>{
+    const key=roleEl.value,base=routes[key]||routes.core;
+    let extra='';
+    if(bottleEl.value==='closing'&&key!=='leader')extra='37';
+    if(bottleEl.value==='retention')extra='11';
+    if(bottleEl.value==='pipeline'&&key!=='leader')extra='39';
+    const seq=[...new Set(expEl.value==='experienced'?base.seq.slice(1):base.seq)].concat(extra?[extra]:[]).filter((v,i,a)=>a.indexOf(v)===i);
+    const links=seq.map(id=>`<a href="module-${id}.html">${id} · ${byId(id)?.title||''}</a>`).join(' → ');
+    outEl.innerHTML=`<p><strong>Recommended route: ${paths[base.path][0]}</strong> — ${base.note}</p><p><strong>Minimum viable path:</strong> ${links}</p><button type="button" class="lab-btn primary" id="applyDiagRoute">Filter index to ${paths[base.path][0]}</button>`;
+    outEl.querySelector('#applyDiagRoute').addEventListener('click',()=>onApplyRoute(base.path));
+  };
+  [roleEl,bottleEl,expEl].forEach(el=>el.addEventListener('change',update));
+  update();
+}
+
+function renderReviewDashboard(nav){
+  const transferPrompts={
+    'level-1':'Transfer prompt: Take Module 01/12/26 principles and apply them to a B2C retail or public-sector call outside B2B software.',
+    'level-2':'Transfer prompt: Rewrite your Module 33 discovery or Module 08 negotiation sheet for an industrial manufacturing or logistics buyer.',
+    'level-3':'Transfer prompt: Apply Module 31 customer interviews or Module 11 post-sale value reviews to a services or subscription business.',
+    'level-4':'Transfer prompt: Stress-test your Module 34 business case or Module 36 consensus map outside healthcare (e.g., FinTech or retail).',
+    'level-5':'Transfer prompt: Apply Module 39 Brier calibration or Module 41 incentive audits to an indirect partner channel (Module 40).',
+    'level-6':'Transfer prompt: Re-read one contested lens (M20–22, M27–30) and write two observable questions that replace any psychological assumption.'
+  };
+  const allScheduled=modules.map(m=>({item:m,rev:reviewStatus(m.id),st:moduleState(m.id)})).filter(x=>x.rev.due||x.rev.count>0||practiced(x.item.id));
+  const dueItems=allScheduled.filter(x=>x.rev.due);
+  const poolForInterleave=modules.filter(m=>assessments[m.id]?.length&&(moduleState(m.id).status!=='not_started'));
+  const targetPool=poolForInterleave.length?poolForInterleave:modules.filter(m=>['00','01','02','12','33'].includes(m.id)&&assessments[m.id]?.length);
+  const pick=targetPool[new Date().getDate()%targetPool.length];
+  const q=pick?assessments[pick.id][0]:null;
+  const activeLvl=pick?moduleLevel(pick.id):levels[0];
+
+  const dash=document.createElement('details');
+  dash.className='review-dashboard';
+  dash.open=dueItems.length>0;
+  dash.innerHTML=`<summary>Spaced review queue (${dueItems.length} due) &amp; interleaved retrieval</summary>
+    <p style="margin:10px 0 0;color:var(--muted);font-size:14px;">Durable learning comes from 1–3–7–21 day retrieval and cross-industry transfer, not page opens.</p>
+    <div class="review-list">${allScheduled.length?allScheduled.slice(0,6).map(({item,rev,st})=>`<div class="review-item"><strong>${item.id} · ${item.title}</strong><small>${rev.label} · Step ${rev.count}/4 · ${statusLabels[st.status]}</small><a class="lab-btn" href="module-${item.id}.html#practice-checkpoint">Review module →</a></div>`).join(''):'<div class="review-item"><strong>No reviews scheduled yet</strong><small>Open any module and click "Schedule review" under Learning record to begin your 1–3–7–21 day queue.</small></div>'}</div>
+    ${q?`<div class="interleaved-box"><span class="section-kicker">Interleaved retrieval · Module ${pick.id} (${pick.title})</span><h4>${q.prompt}</h4><div class="interleaved-options">${q.options.map((opt,idx)=>`<label><input type="radio" name="interleaved-q" value="${idx}"><span>${opt}</span></label>`).join('')}</div><button type="button" class="lab-btn" id="checkInterleavedBtn">Check interleaved answer</button><p class="question-feedback" id="interleavedFeedback" role="status" style="margin-top:10px;"></p></div>`:''}
+    <div class="transfer-box"><span class="section-kicker">${activeLvl?activeLvl.label:'Cross-context transfer'}</span><h4>${activeLvl?.title||'Transfer drill'}</h4><p style="margin:0;font-size:14px;color:var(--cream);">${transferPrompts[activeLvl?.id||'level-1']}</p></div>`;
+  nav.appendChild(dash);
+  dash.querySelector('#checkInterleavedBtn')?.addEventListener('click',()=>{
+    const sel=dash.querySelector('input[name="interleaved-q"]:checked'),fb=dash.querySelector('#interleavedFeedback');
+    if(!sel){fb.textContent='Choose an option first.';return;}
+    const ok=Number(sel.value)===q.answer;
+    fb.textContent=`${ok?'✓ Strongest option.':'Not the strongest option.'} ${q.explanation}`;
+    fb.className=`question-feedback ${ok?'correct':''}`;
+  });
+}
+
 function navigator(){
   const section=document.querySelector('.modules-section');if(!section||document.querySelector('.pathfinder'))return;
   const nav=document.createElement('section');nav.className='pathfinder';nav.setAttribute('aria-labelledby','pathfinder-title');
-  nav.innerHTML=`<div class="section-eyebrow">— Choose your route</div><h2 id="pathfinder-title">Start with the work you need to do.</h2><p>Every route includes the ethical core. Switch paths at any time; your learning record stays on this device.</p><div class="path-options">${Object.entries(paths).filter(([id])=>!['advanced','all'].includes(id)).map(([id,[label,description]])=>`<button type="button" data-path="${id}" aria-pressed="false"><strong>${label}</strong><span>${description}</span></button>`).join('')}<button type="button" data-path="all" aria-pressed="false"><strong>All modules</strong><span>Browse the complete curriculum.</span></button></div><div class="course-controls"><label class="course-search"><span>Search the curriculum</span><input id="courseSearch" type="search" placeholder="Try “negotiation”, “AI”, or “retention”"></label><label class="bookmark-filter"><input id="bookmarkFilter" type="checkbox"> Bookmarked only</label><button type="button" class="reset-progress">Clear learning status</button></div><p id="filterStatus" class="filter-status" role="status" aria-live="polite"></p>`;
+  nav.innerHTML=`<div class="section-eyebrow">— Choose your route</div><h2 id="pathfinder-title">Start with the work you need to do.</h2><p>Every route includes the ethical core. Switch paths at any time; your learning record stays on this device.</p><div class="path-options">${Object.entries(paths).filter(([id])=>!['advanced','all'].includes(id)).map(([id,[label,description]])=>`<button type="button" data-path="${id}" aria-pressed="false"><strong>${label}</strong><span>${description}</span></button>`).join('')}<button type="button" data-path="all" aria-pressed="false"><strong>All modules</strong><span>Browse the complete curriculum.</span></button></div><div class="course-controls"><label class="course-search"><span>Search the curriculum</span><input id="courseSearch" type="search" placeholder="Try “negotiation”, “AI”, or “retention”"></label><label class="bookmark-filter"><input id="bookmarkFilter" type="checkbox"> Bookmarked only</label><button type="button" class="reset-progress">Clear learning status</button></div><div class="facet-filters"><label class="facet-filter"><span>Competency level</span><select id="levelFilter"><option value="all">All 6 levels</option>${levels.map(l=>`<option value="${l.id}">${l.label} · ${l.title}</option>`).join('')}</select></label><label class="facet-filter"><span>Curriculum track</span><select id="trackFilter"><option value="all">Core + Optional lenses</option><option value="core">Core evidence curriculum (00–19, 23–26, 31–42)</option><option value="optional">Optional / contested lenses (Level 6)</option></select></label><label class="facet-filter"><span>Learning status</span><select id="statusFilter"><option value="all">All statuses</option><option value="not_started">Not started</option><option value="in_progress">In progress</option><option value="read">Lesson read</option><option value="knowledge_check_passed">Knowledge check passed</option><option value="practice_completed">Practice completed</option><option value="skill_demonstrated">Skill self-assessed</option><option value="review_due">Spaced review due</option></select></label></div><p id="filterStatus" class="filter-status" role="status" aria-live="polite"></p>`;
   section.parentNode.insertBefore(nav,section);
   let selected=localStorage.getItem('salesMasteryPath')||'all';
-  const search=nav.querySelector('#courseSearch'),only=nav.querySelector('#bookmarkFilter');
+  const search=nav.querySelector('#courseSearch'),only=nav.querySelector('#bookmarkFilter'),levelSel=nav.querySelector('#levelFilter'),trackSel=nav.querySelector('#trackFilter'),statusSel=nav.querySelector('#statusFilter');
   
   const apply=()=>{
-    const term=search.value.trim().toLowerCase(),saved=bookmarks();
+    const term=search.value.trim().toLowerCase(),saved=bookmarks(),lvlVal=levelSel.value,trkVal=trackSel.value,stVal=statusSel.value;
     let visible=0;
     document.querySelectorAll('.mod-card[data-module]').forEach(card=>{
-      const cardPaths=card.dataset.paths.split(' '),show=(selected==='all'||cardPaths.includes(selected)||cardPaths.includes('core'))&&(!term||card.dataset.search.includes(term))&&(!only.checked||saved.includes(card.dataset.module));
+      const cardPaths=card.dataset.paths.split(' ');
+      const pathOk=selected==='all'||cardPaths.includes(selected)||cardPaths.includes('core');
+      const searchOk=!term||card.dataset.search.includes(term);
+      const bookOk=!only.checked||saved.includes(card.dataset.module);
+      const lvlOk=lvlVal==='all'||card.dataset.level===lvlVal;
+      const trkOk=trkVal==='all'||card.dataset.track===trkVal;
+      const stOk=stVal==='all'||(stVal==='review_due'?card.dataset.reviewDue==='true':card.dataset.status===stVal);
+      const show=pathOk&&searchOk&&bookOk&&lvlOk&&trkOk&&stOk;
       card.hidden=!show;
       if(show)visible++;
     });
@@ -351,18 +523,19 @@ function navigator(){
     nav.querySelector('#filterStatus').textContent=`Showing ${visible} of ${stats.modules} modules.`;
     homeProgress(selected);
   };
+
+  const setPath=pathId=>{
+    selected=pathId;
+    localStorage.setItem('salesMasteryPath',selected);
+    nav.querySelectorAll('[data-path]').forEach(other=>other.setAttribute('aria-pressed',String(other.dataset.path===selected)));
+    apply();
+  };
   
   nav.querySelectorAll('[data-path]').forEach(button=>{
     button.setAttribute('aria-pressed',String(button.dataset.path===selected));
-    button.addEventListener('click',()=>{
-      selected=button.dataset.path;
-      localStorage.setItem('salesMasteryPath',selected);
-      nav.querySelectorAll('[data-path]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
-      apply();
-    });
+    button.addEventListener('click',()=>setPath(button.dataset.path));
   });
-  search.addEventListener('input',apply);
-  only.addEventListener('change',apply);
+  [search,only,levelSel,trackSel,statusSel].forEach(el=>el.addEventListener(el.type==='search'?'input':'change',apply));
   
   nav.querySelector('.reset-progress').addEventListener('click',()=>{
     if(!confirm('Clear module learning status? Notes, bookmarks, language, and path preferences will be kept.'))return;
@@ -370,6 +543,8 @@ function navigator(){
     write(STATE_KEY,learningState);
     location.reload();
   });
+  renderDiagnosticRouter(nav,pathId=>{setPath(pathId);document.querySelector('.modules-section')?.scrollIntoView({behavior:'smooth'});});
+  renderReviewDashboard(nav);
   decorateCards();
   apply();
 }
@@ -520,6 +695,54 @@ function exerciseCapstones(){
   if(location.hash==='#capstones')requestAnimationFrame(()=>section.scrollIntoView());
 }
 
+function forecastCalibrationLab(){
+  const root=document.getElementById('forecastCalibrationLab');
+  if(!root||root.dataset.initialized)return;
+  root.dataset.initialized='true';
+  const scenarios=[
+    {id:'d1',title:'Deal 1 · Northport Logistics (TMS SaaS · $420k)',evidence:'VP Ops is an active champion; technical sandbox passed. CFO has not joined a call, MSA redlines have not started, and incumbent contract auto-renews in 90 days.',outcome:0,outcomeText:'Lost to status quo (No decision) — legal/security backlog missed the auto-renewal notice window.'},
+    {id:'d2',title:'Deal 2 · Kestrel Medical Devices (Quality Workflow · $290k)',evidence:'CFO signed the baseline ROI assumptions, InfoSec granted conditional approval, and Legal returned redline round 1 with target signature date next Friday.',outcome:1,outcomeText:'Closed Won — both economic sign-off and paper-process gates were verified in writing.'},
+    {id:'d3',title:'Deal 3 · Veridian Manufacturing (ERP Add-on · $610k)',evidence:'Plant director promised budget "if Q3 numbers hold." Two close dates pushed already; procurement is not engaged.',outcome:0,outcomeText:'Slipped two quarters then disqualified — conditional budget never cleared finance freeze.'},
+    {id:'d4',title:'Deal 4 · HarborFin Compliance (RegTech · $340k)',evidence:'Security questionnaire cleared, pilot KPI met 31% cycle-time reduction, procurement issued vendor onboarding form, two minor SLA clauses open.',outcome:1,outcomeText:'Closed Won — verified pilot criterion and active procurement onboarding confirmed intent.'},
+    {id:'d5',title:'Deal 5 · Crestline Retail (POS Analytics · $185k)',evidence:'Regional manager loved the demo; IT director objected on legacy integration scope and skipped the follow-up review.',outcome:0,outcomeText:'Lost — unresolved IT veto and single-threaded champion enthusiasm masked technical fit gap.'}
+  ];
+  const state=Object.fromEntries(scenarios.map(s=>[s.id,{prob:null,reason:'Verified Buyer Evidence',disconfirm:''}]));
+  const list=root.querySelector('.calibration-scenarios'),res=root.querySelector('#calibrationResult');
+  const render=()=>{
+    list.innerHTML=scenarios.map(s=>`<div class="calibration-deal" data-deal="${s.id}"><h4>${s.title}</h4><p>${s.evidence}</p><div class="calibration-inputs"><div><span class="section-kicker" style="margin-bottom:4px;">Probability estimate</span><div class="prob-pills">${[20,40,60,80].map(p=>`<button type="button" class="prob-pill" data-prob="${p}" aria-pressed="${String(state[s.id].prob===p)}">${p}%</button>`).join('')}</div></div><div><label><span class="section-kicker" style="margin-bottom:4px;">Reason code &amp; disconfirming signal</span><select class="cal-reason"><option>Verified Buyer Evidence</option><option>Single-Threaded Champion</option><option>Paper-Process Unstarted</option><option>Budget / Priority Unverified</option></select></label><input type="text" class="cal-disconfirm" placeholder="What evidence could prove this deal will not close this quarter?" value="${state[s.id].disconfirm.replace(/"/g,'&quot;')}"></div></div></div>`).join('');
+    list.querySelectorAll('.calibration-deal').forEach(el=>{
+      const id=el.dataset.deal;
+      el.querySelectorAll('.prob-pill').forEach(btn=>btn.addEventListener('click',()=>{
+        state[id].prob=Number(btn.dataset.prob);
+        el.querySelectorAll('.prob-pill').forEach(o=>o.setAttribute('aria-pressed',String(o===btn)));
+      }));
+      el.querySelector('.cal-reason').addEventListener('change',e=>{state[id].reason=e.target.value;});
+      el.querySelector('.cal-disconfirm').addEventListener('input',e=>{state[id].disconfirm=e.target.value;});
+    });
+  };
+  render();
+  root.querySelector('#scoreCalibrationBtn')?.addEventListener('click',()=>{
+    const missing=scenarios.filter(s=>state[s.id].prob===null);
+    if(missing.length){res.innerHTML=`<p class="checkpoint-feedback">Select a probability (20/40/60/80%) for all ${scenarios.length} deals first.</p>`;return;}
+    const rows=scenarios.map(s=>{
+      const p=state[s.id].prob/100;
+      const err=Math.pow(p-s.outcome,2);
+      return {...s,p,err,reason:state[s.id].reason};
+    });
+    const brier=rows.reduce((sum,r)=>sum+r.err,0)/rows.length;
+    const meanPred=rows.reduce((sum,r)=>sum+r.p,0)/rows.length;
+    const actualRate=rows.reduce((sum,r)=>sum+r.outcome,0)/rows.length;
+    const calErr=Math.abs(meanPred-actualRate);
+    const verdict=brier<0.10?'Well-calibrated (< 0.10)':brier<=0.20?'Moderate calibration (0.10–0.20)':'Miscalibrated (> 0.20 — optimistic or noisy)';
+    res.innerHTML=`<div class="calibration-summary"><strong>Brier Score: ${brier.toFixed(3)} · ${verdict}</strong><p style="margin:8px 0 0;font-size:14px;">Mean predicted win probability: <strong>${Math.round(meanPred*100)}%</strong> vs. actual win rate: <strong>${Math.round(actualRate*100)}%</strong> (Calibration gap: ${Math.round(calErr*100)} percentage points).</p></div><div class="table-wrapper"><table><thead><tr><th>Deal</th><th>Your Estimate</th><th>Actual Outcome</th><th>Squared Error</th><th>Evidence Post-Mortem</th></tr></thead><tbody>${rows.map(r=>`<tr><td><strong>${r.title.split('·')[1]?.trim()||r.title}</strong></td><td>${Math.round(r.p*100)}% (${r.reason})</td><td>${r.outcome?'Won (1)':'Lost/Slipped (0)'}</td><td>${r.err.toFixed(3)}</td><td>${r.outcomeText}</td></tr>`).join('')}</tbody></table></div>`;
+  });
+  root.querySelector('#resetCalibrationBtn')?.addEventListener('click',()=>{
+    scenarios.forEach(s=>{state[s.id]={prob:null,reason:'Verified Buyer Evidence',disconfirm:''};});
+    res.innerHTML='';
+    render();
+  });
+}
+
 function init(){
   const id=currentId(),item=byId(id);
   metadata(item);
@@ -535,6 +758,7 @@ function init(){
     researchNote(item);
     studyTools(item);
     sidebar();
+    if(item.id==='39')forecastCalibrationLab();
   }else{
     decorateCards();
     navigator();
