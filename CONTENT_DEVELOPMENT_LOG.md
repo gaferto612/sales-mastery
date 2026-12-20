@@ -584,3 +584,12 @@ drills, 4 capstones, 17 cases, 43 research notes, 149,854 module words.
 - Implemented R&D Roadmap lessons: reflective listening & conversational adaptation (`module-33.html`), post-sale value review & Customer Success loop (`module-11.html`), organizational incentive & quota-pressure audits (`module-12.html`, `module-41.html`), and interactive Forecast Calibration Lab with Brier scoring (`module-39.html`).
 - Fixed PR #19 spaced-review `ReferenceError` and `.review-queue` CSS variable contrast issues in `learning.js` and `styles.css`.
 - Added interactive dimension-level rubric self-grading inside modules, multi-facet index filters (level, track, status, review-due), diagnostic entry router, spaced-review & interleaved retrieval dashboard, grouped sidebar navigation (`Learn / Apply / Review`), mobile card density improvements, and `.github/workflows/validate.yml` CI.
+
+## 2026-12-20 — Deep content, citation, and psychometric audit + Option 1 completion
+- Audited all 43 modules, 172 assessment items, `further-reading` citations in M34–42, and HTML structure.
+- Fixed unbalanced `</section>` tags in `module-35.html` and `module-37.html` and invalid `.callout.position` labels in `module-37.html`.
+- Replaced 5 fabricated/misattributed references caught during verification (`Royston & Jones 2021` → `Peppard, Ward & Daniel 2007` in M34; corrected `Storbacka & Nenonen 2009` title/pages in M35; `Garg & Zettelmeyer 2019` → `Webster & Wind 1972` in M36; `Kaufmann & Gerybadze 2015` → `Kraljic 1983` in M38; `Spicer 2011` → `Tarun & Tomczak 2018` / `DOJ & SEC 2020` and corrected `Karpoff, Lee & Martin 2008` in M42; `Liozu & Hinterhuber 2013` paper in M37).
+- Replaced remaining unattributed/unbounded statistics in M34, M35, M36, M37, M38, M39, and M42 with Class-labeled, bounded evidence.
+- Added scored `Strong partial exemplar & anti-exemplar` callouts to Modules 31–34 (completing M31–42 exemplar coverage).
+- Rebalanced `assessment-data.js` answer positions from `[26, 143, 3]` (83% Option B bias) to `[58, 57, 57]` and strengthened short distractors so zero high-skew (`>= 2.1x`) length giveaways remain.
+- Removed 9 untracked one-off temporary scripts from `tools/` and added HTML tag balance, M31–42 exemplar, and assessment distribution checks to `tools/validate-course.mjs`.

@@ -103,12 +103,29 @@ for (const module of modules) {
   if (module.id === '39') {
     assert(html.includes('id="forecastCalibrationLab"'), `${file} is missing the interactive Forecast Calibration Lab`);
   }
+  if (Number(module.id) >= 31) {
+    assert(/exemplar/i.test(html), `${file} is missing a scored exemplar in practice`);
+  }
+  const openSections = count(html, /<section\b/g);
+  const closeSections = count(html, /<\/section>/g);
+  assert(openSections === closeSections, `${file} has unbalanced <section> tags (${openSections} open vs ${closeSections} close)`);
   const words = html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
   assert(words >= MIN_MODULE_WORDS, `${file} is below the depth floor (${words} words, minimum ${MIN_MODULE_WORDS})`);
   if (module.id < stats.modules - 1) {
     assert(html.includes(moduleFile(Number(module.id) + 1)), `${file} next-module link is wrong`);
   }
 }
+
+const answerDist = [0, 0, 0];
+for (const module of modules) {
+  for (const question of assessments[module.id] ?? []) {
+    answerDist[question.answer]++;
+  }
+}
+assert(
+  answerDist.every(n => n >= 40),
+  `Assessment answer index distribution is skewed (${JSON.stringify(answerDist)}); expected >= 40 per option slot`
+);
 
 /* The course takes an explicit, arguable stance in a handful of places, and
    each one must state the counter-argument rather than assert into a vacuum. */
