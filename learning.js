@@ -206,14 +206,39 @@ function parseRubricDimensions(){
   }).filter(entry=>entry.dimension);
 }
 
+function downloadTextFile(filename,content,mime='text/plain;charset=utf-8'){
+  const blob=new Blob([content],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function buildPortfolioMarkdown(){
+  const allNotes=notes(),allReviews=reviews(),pathPref=localStorage.getItem('salesMasteryPath')||'all';
+  const lines=['# Sales Mastery — Learning Portfolio','',`Exported: ${new Date().toISOString().slice(0,10)} | Selected Path: ${paths[pathPref]?.[0]||pathPref}`,''];
+  modules.forEach(m=>{
+    const st=moduleState(m.id),note=(allNotes[m.id]||'').trim(),refl=(st.reflection||'').trim(),rev=allReviews[m.id],rubric=st.practice?.rubric||{};
+    if(st.status==='not_started'&&!note&&!refl&&!Object.keys(rubric).length)return;
+    lines.push(`## Module ${m.id}: ${m.title}`);
+    lines.push(`- **Status:** ${statusLabels[st.status]||st.status}`);
+    if(st.knowledgeCheck?.attempts)lines.push(`- **Knowledge Check:** ${st.knowledgeCheck.score}/${st.knowledgeCheck.total} (${st.knowledgeCheck.passed?'Passed':'Not passed'})`);
+    if(rev?.dueAt)lines.push(`- **Spaced Review:** Step ${rev.count||0}/4 · Next ${rev.dueAt.slice(0,10)}`);
+    const rubricEntries=Object.entries(rubric);
+    if(rubricEntries.length)lines.push(`- **Rubric Self-Scores:** ${rubricEntries.map(([k,v])=>`${k}: ${v}/2`).join(' · ')}`);
+    if(refl)lines.push(`- **Self-Explanation:** ${refl}`);
+    if(note)lines.push(`- **Notes / Artifact Draft:**\n\n> ${note.replace(/\n/g,'\n> ')}`);
+    lines.push('');
+  });
+  return lines.length<=4?lines.concat(['No modules recorded yet. Start with Module 00 and write your personal learning contract.']).join('\n'):lines.join('\n');
+}
+
 function studyTools(item){
   const article=document.querySelector('article.content');if(!article||document.querySelector('.study-tools'))return;
-  const savedNotes=notes()[item.id]||'',state=moduleState(item.id),review=reviewStatus(item.id),questions=assessments[item.id]||[{prompt:item.check[0],options:item.check[1],answer:item.check[2],explanation:item.check[3]}],rubricDims=parseRubricDimensions(),section=document.createElement('section');
+  const savedNotes=notes()[item.id]||'',state=moduleState(item.id),savedReflection=state.reflection||'',review=reviewStatus(item.id),questions=assessments[item.id]||[{prompt:item.check[0],options:item.check[1],answer:item.check[2],explanation:item.check[3]}],rubricDims=parseRubricDimensions(),section=document.createElement('section');
   const questionMarkup=questions.map((question,qIndex)=>`<fieldset class="checkpoint-question"><legend>${qIndex+1}. ${question.prompt}</legend>${question.options.map((option,oIndex)=>`<label><input type="radio" name="checkpoint-${item.id}-${qIndex}" value="${oIndex}"><span>${option}</span></label>`).join('')}<p class="question-feedback" role="status"></p></fieldset>`).join('');
   const savedRubric=state.practice?.rubric||{};
   const rubricMarkup=rubricDims.length?`<div class="rubric-grader" id="rubricGrader"><div class="rubric-grader-head"><div><span class="section-kicker">Rubric self-evaluation</span><h3>Grade your artifact by dimension</h3></div><span class="rubric-score-badge" id="rubricScoreBadge">0 / ${rubricDims.length*2}</span></div>${rubricDims.map((dim,idx)=>`<div class="rubric-dim" data-dim="${dim.dimension.replace(/"/g,'&quot;')}"><div class="rubric-dim-title"><span>${idx+1}. ${dim.dimension}</span></div><div class="rubric-dim-target"><strong>Strong standard:</strong> ${dim.strong}</div><div class="rubric-choices">${[['0','Weak'],['1','Developing'],['2','Strong']].map(([val,label])=>`<button type="button" class="rubric-choice" data-score="${val}" aria-pressed="${String(savedRubric[dim.dimension]===Number(val))}">${label} (${val})</button>`).join('')}</div></div>`).join('')}<div class="rubric-feedback-box" id="rubricFeedbackBox" role="status" aria-live="polite">Score each dimension honestly against your written or recorded artifact before marking skill demonstration.</div></div>`:'';
   section.className='study-tools';section.id='practice-checkpoint';
-  section.innerHTML=`<div class="section-kicker">Apply and retrieve</div><h2>Learning record</h2><p class="learning-state-summary" role="status" aria-live="polite">${statusOf(item.id)}</p><div class="review-queue" role="status"><div><span class="section-kicker">Spaced review · Step ${review.count}/4</span><strong class="review-status-title">${review.label}</strong><p>Recall the model without notes, then apply it to a different industry or motion. Reviews schedule at 1, 3, 7, and 21-day intervals.</p></div><button type="button" class="record-review">${review.count&&!review.due?'Log next review':'Schedule review'}</button></div><div class="checkpoint"><div class="checkpoint-set">${questionMarkup}</div><button type="button" class="check-answer">Check answers</button><p class="checkpoint-feedback ${state.knowledgeCheck.passed?'correct':''}" role="status" aria-live="polite">${state.knowledgeCheck.passed?`✓ Knowledge check passed · ${state.knowledgeCheck.score}/${questions.length}`:''}</p></div><div class="study-notes"><label for="module-notes"><span class="section-kicker">Private study notes</span><strong>Capture evidence, questions, and your next experiment.</strong></label><textarea id="module-notes" rows="7" placeholder="What will you apply? What evidence will tell you it worked?">${savedNotes.replace(/</g,'&lt;')}</textarea><p class="save-status" role="status" aria-live="polite">Saved on this device.</p></div>${rubricMarkup}<div class="mastery-action learning-actions"><div><span class="section-kicker">Module status</span><h3>Record separate evidence of learning.</h3><p><small>Practice and demonstration are self-assessed unless a teacher, manager, or peer reviews the artifact.</small></p></div><button type="button" class="mark-read">${state.lessonRead?'✓ Lesson read':'Mark lesson as read'}</button><button type="button" class="complete-practice">${state.practice.completed?'✓ Practice completed':'Mark practice completed'}</button><button type="button" class="record-demonstration" ${state.practice.completed?'':'disabled'}>${state.practice.selfAssessed?'✓ Skill self-assessed':'Self-assess skill demonstration'}</button></div>`;
+  section.innerHTML=`<div class="section-kicker">Apply and retrieve</div><h2>Learning record</h2><p class="learning-state-summary" role="status" aria-live="polite">${statusOf(item.id)}</p><div class="review-queue" role="status"><div><span class="section-kicker">Spaced review · Step ${review.count}/4</span><strong class="review-status-title">${review.label}</strong><p>Recall the model without notes, then apply it to a different industry or motion. Reviews schedule at 1, 3, 7, and 21-day intervals.</p></div><button type="button" class="record-review">${review.count&&!review.due?'Log next review':'Schedule review'}</button></div><div class="checkpoint"><div class="checkpoint-set">${questionMarkup}</div><button type="button" class="check-answer">Check answers</button><p class="checkpoint-feedback ${state.knowledgeCheck.passed?'correct':''}" role="status" aria-live="polite">${state.knowledgeCheck.passed?`✓ Knowledge check passed · ${state.knowledgeCheck.score}/${questions.length}`:''}</p></div><div class="reflection-box"><label for="module-reflection"><span class="section-kicker">Self-explanation &amp; transfer check</span><strong>Explain why the improved execution works before grading your own artifact.</strong></label><textarea id="module-reflection" rows="3" placeholder="In 2–3 sentences: why does the improved approach work here, and what assumption in your live pipeline could break it?">${savedReflection.replace(/</g,'&lt;')}</textarea><p class="save-status reflection-save-status" role="status" aria-live="polite">Saved on this device.</p></div><div class="study-notes"><label for="module-notes"><span class="section-kicker">Private study notes</span><strong>Capture evidence, questions, and your next experiment.</strong></label><textarea id="module-notes" rows="7" placeholder="What will you apply? What evidence will tell you it worked?">${savedNotes.replace(/</g,'&lt;')}</textarea><p class="save-status notes-save-status" role="status" aria-live="polite">Saved on this device.</p></div>${rubricMarkup}<div class="mastery-action learning-actions"><div><span class="section-kicker">Module status</span><h3>Record separate evidence of learning.</h3><p><small>Practice and demonstration are self-assessed unless a teacher, manager, or peer reviews the artifact.</small></p></div><button type="button" class="mark-read">${state.lessonRead?'✓ Lesson read':'Mark lesson as read'}</button><button type="button" class="complete-practice">${state.practice.completed?'✓ Practice completed':'Mark practice completed'}</button><button type="button" class="record-demonstration" ${state.practice.completed?'':'disabled'}>${state.practice.selfAssessed?'✓ Skill self-assessed':'Self-assess skill demonstration'}</button></div><div class="portfolio-bar"><button type="button" class="lab-btn export-portfolio-btn">Export learning portfolio (.md)</button><small>Share your contract, self-explanations, notes, and rubric scores with a coach or manager.</small></div>`;
   article.appendChild(section);
   
   const feedback=section.querySelector('.checkpoint-feedback'),summary=section.querySelector('.learning-state-summary'),reviewButton=section.querySelector('.record-review'),reviewTitle=section.querySelector('.review-status-title'),reviewKicker=section.querySelector('.review-queue .section-kicker'),readButton=section.querySelector('.mark-read'),practiceButton=section.querySelector('.complete-practice'),demonstrationButton=section.querySelector('.record-demonstration');
@@ -333,17 +358,28 @@ function studyTools(item){
     refresh();
   });
   
-  const textarea=section.querySelector('textarea');
-  let timer;
+  const textarea=section.querySelector('#module-notes'),reflArea=section.querySelector('#module-reflection');
+  let timer,reflTimer;
   textarea.addEventListener('input',()=>{
     clearTimeout(timer);
-    section.querySelector('.save-status').textContent='Saving…';
+    section.querySelector('.notes-save-status').textContent='Saving…';
     timer=setTimeout(()=>{
       const saved=notes();
       saved[item.id]=textarea.value;
       write('salesMasteryNotes',saved);
-      section.querySelector('.save-status').textContent='Saved on this device.';
+      section.querySelector('.notes-save-status').textContent='Saved on this device.';
     },350);
+  });
+  reflArea?.addEventListener('input',()=>{
+    clearTimeout(reflTimer);
+    section.querySelector('.reflection-save-status').textContent='Saving…';
+    reflTimer=setTimeout(()=>{
+      updateModule(item.id,m=>{m.reflection=reflArea.value;});
+      section.querySelector('.reflection-save-status').textContent='Saved on this device.';
+    },350);
+  });
+  section.querySelector('.export-portfolio-btn')?.addEventListener('click',()=>{
+    downloadTextFile('sales-mastery-portfolio.md',buildPortfolioMarkdown(),'text/markdown;charset=utf-8');
   });
 }
 
@@ -479,7 +515,12 @@ function renderReviewDashboard(nav){
     <p style="margin:10px 0 0;color:var(--muted);font-size:14px;">Durable learning comes from 1–3–7–21 day retrieval and cross-industry transfer, not page opens.</p>
     <div class="review-list">${allScheduled.length?allScheduled.slice(0,6).map(({item,rev,st})=>`<div class="review-item"><strong>${item.id} · ${item.title}</strong><small>${rev.label} · Step ${rev.count}/4 · ${statusLabels[st.status]}</small><a class="lab-btn" href="module-${item.id}.html#practice-checkpoint">Review module →</a></div>`).join(''):'<div class="review-item"><strong>No reviews scheduled yet</strong><small>Open any module and click "Schedule review" under Learning record to begin your 1–3–7–21 day queue.</small></div>'}</div>
     ${q?`<div class="interleaved-box"><span class="section-kicker">Interleaved retrieval · Module ${pick.id} (${pick.title})</span><h4>${q.prompt}</h4><div class="interleaved-options">${q.options.map((opt,idx)=>`<label><input type="radio" name="interleaved-q" value="${idx}"><span>${opt}</span></label>`).join('')}</div><button type="button" class="lab-btn" id="checkInterleavedBtn">Check interleaved answer</button><p class="question-feedback" id="interleavedFeedback" role="status" style="margin-top:10px;"></p></div>`:''}
-    <div class="transfer-box"><span class="section-kicker">${activeLvl?activeLvl.label:'Cross-context transfer'}</span><h4>${activeLvl?.title||'Transfer drill'}</h4><p style="margin:0;font-size:14px;color:var(--cream);">${transferPrompts[activeLvl?.id||'level-1']}</p></div>`;
+    <div class="transfer-box"><span class="section-kicker">${activeLvl?activeLvl.label:'Cross-context transfer'}</span><h4>${activeLvl?.title||'Transfer drill'}</h4><p style="margin:0;font-size:14px;color:var(--cream);">${transferPrompts[activeLvl?.id||'level-1']}</p></div>
+    <div class="portfolio-bar">
+      <button type="button" class="lab-btn primary" id="exportPortfolioDashBtn">Export learning portfolio (.md)</button>
+      <button type="button" class="lab-btn" id="backupJsonBtn">Backup progress (.json)</button>
+      <label class="lab-btn" style="display:inline-flex;align-items:center;gap:6px;">Restore backup<input type="file" id="restoreJsonInput" accept="application/json" style="display:none"></label>
+    </div>`;
   nav.appendChild(dash);
   dash.querySelector('#checkInterleavedBtn')?.addEventListener('click',()=>{
     const sel=dash.querySelector('input[name="interleaved-q"]:checked'),fb=dash.querySelector('#interleavedFeedback');
@@ -487,6 +528,35 @@ function renderReviewDashboard(nav){
     const ok=Number(sel.value)===q.answer;
     fb.textContent=`${ok?'✓ Strongest option.':'Not the strongest option.'} ${q.explanation}`;
     fb.className=`question-feedback ${ok?'correct':''}`;
+  });
+  dash.querySelector('#exportPortfolioDashBtn')?.addEventListener('click',()=>{
+    downloadTextFile('sales-mastery-portfolio.md',buildPortfolioMarkdown(),'text/markdown;charset=utf-8');
+  });
+  dash.querySelector('#backupJsonBtn')?.addEventListener('click',()=>{
+    const payload={
+      version:3,
+      exportedAt:new Date().toISOString(),
+      learningState,
+      notes:notes(),
+      bookmarks:bookmarks(),
+      reviews:reviews(),
+      path:localStorage.getItem('salesMasteryPath')||'all'
+    };
+    downloadTextFile('sales-mastery-backup.json',JSON.stringify(payload,null,2),'application/json');
+  });
+  dash.querySelector('#restoreJsonInput')?.addEventListener('change',e=>{
+    const file=e.target.files?.[0];
+    if(!file)return;
+    file.text().then(raw=>{
+      const data=JSON.parse(raw);
+      if(!data?.learningState?.modules)throw new Error('Invalid backup format');
+      write(STATE_KEY,data.learningState);
+      if(data.notes)write('salesMasteryNotes',data.notes);
+      if(data.bookmarks)write('salesMasteryBookmarks',data.bookmarks);
+      if(data.reviews)write('salesMasteryReviews',data.reviews);
+      if(data.path)localStorage.setItem('salesMasteryPath',data.path);
+      location.reload();
+    }).catch(()=>alert('Could not restore backup file. Make sure you selected a valid Sales Mastery JSON backup.'));
   });
 }
 

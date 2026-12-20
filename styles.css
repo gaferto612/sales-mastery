@@ -1151,11 +1151,17 @@ body {
 .calibration-result{margin-top:18px}
 .calibration-summary{padding:18px;background:var(--ink);border:2px solid var(--orange);border-radius:4px;margin-bottom:14px}
 
-/* Dual action buttons in learning-actions */
+/* Dual action buttons in learning-actions & portfolio export bar */
 .learning-actions{flex-wrap:wrap}
 .learning-actions .mark-read,.learning-actions .complete-practice,.learning-actions .record-demonstration{border:1px solid var(--orange);background:transparent;color:var(--orange);font:600 11px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding:11px 14px;border-radius:3px;cursor:pointer;transition:.2s}
 .learning-actions .mark-read:hover,.learning-actions .complete-practice:hover,.learning-actions .record-demonstration:not(:disabled):hover{background:var(--orange);color:#fff}
 .learning-actions .record-demonstration:disabled{opacity:.45;cursor:not-allowed;border-color:var(--line);color:var(--muted)}
+.portfolio-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.portfolio-bar small{color:var(--muted);font-size:12px}
+.reflection-box{background:var(--ink-soft);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:4px;padding:24px 28px;margin:20px 0}
+.reflection-box label strong{display:block;font-family:var(--font-display);font-size:21px;margin-bottom:8px}
+.reflection-box textarea{width:100%;resize:vertical;border:1px solid var(--line);background:var(--ink);color:var(--paper);font:15px/1.6 var(--font-body);padding:14px;border-radius:3px;margin-top:8px}
+.reflection-box textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 
 @media(max-width:900px){.facet-filters,.diagnostic-grid,.calibration-inputs{grid-template-columns:1fr}}
 

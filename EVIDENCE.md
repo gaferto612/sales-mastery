@@ -299,6 +299,17 @@ takeaways.
 deliverable is an **artifact** — a written plan, a model, a script, a dossier — that can be
 scored against a rubric, rather than a feeling of understanding.
 
+**[R] Bisra, Liu, Nesbit, Salimi &amp; Winne (2018), self-explanation meta-analysis (*g* = 0.55); Barbieri, Miller-Cotto, Clerjuste &amp; Chawla (2023), worked-examples meta-analysis (*g* ≈ 0.48–0.50).**
+Syntheses in *Educational Psychology Review* show that studying worked examples followed by learner-generated causal explanations significantly improves conceptual transfer compared with passive reading or unguided trial-and-error. Each module pairs worked examples and weak/improved contrasts with a scaffolded self-explanation reflection prompt before rubric grading.
+
+**[R] Adaptive selling, listening, AI trust, and calibration additions (Modules 11, 12, 14, 15, 33, 39):**
+- **Franke &amp; Park (2006)** &amp; **Itani, Goad &amp; Jaramillo (2019)**: adaptive selling mediates customer orientation's performance effect, supported by active listening (Module 33; talk ratio remains diagnostic only).
+- **Hochstein, Voorhees, Pratt, Rangarajan, Nagel &amp; Mehrotra (2023)** (*International Journal of Research in Marketing*): proactive Customer Success management, customer health tracking, and retention loop (Module 11).
+- **Luo, Tong, Fang &amp; Qu (2019)** (*Marketing Science*): ~79.7% purchase drop upon upfront AI bot disclosure across 6,200+ outbound calls (Module 14).
+- **Dietvorst, Simmons &amp; Massey (2015)** (*JEP: General*): algorithm aversion causes buyers to penalize algorithmic errors more heavily than human errors unless failure modes and override controls are visible (Module 15).
+- **Lawrence, Goodwin, O'Connor &amp; Önkal (2006)** (*International Journal of Forecasting*): calibration feedback and Brier scoring reduce judgmental forecast optimism (Module 39).
+- **Frankfurt (2005)** (*On Bullshit*): epistemic indifference—making persuasive claims without verifying truth value—is distinct from deliberate falsehood and applies directly to unverified AI copy and ROI claims (Module 12).
+
 ---
 
 ## Maintenance

@@ -118,6 +118,15 @@ Cited in modules only with their population and limitations stated:
 - Benchmarkit, SaaS performance metrics: https://www.benchmarkit.ai/2025benchmarks
 - Conversation-intelligence talk-ratio and discovery-question observations: https://www.gong.io/blog/talk-to-listen-conversion-ratio
 
+### Learning transfer, AI trust, and commercial ethics (2026 additions)
+
+- Bisra et al., Inducing Self-Explanation: A Meta-Analysis (*Educational Psychology Review*, 2018): https://doi.org/10.1007/s10648-018-9434-x
+- Barbieri et al., A Meta-analysis of the Worked Examples Effect (*Educational Psychology Review*, 2023): https://doi.org/10.1007/s10648-023-09745-1
+- Luo et al., Machines vs. Humans: AI Chatbot Disclosure on Customer Purchases (*Marketing Science*, 2019): https://pubsonline.informs.org/doi/10.1287/mksc.2019.1192
+- Dietvorst, Simmons &amp; Massey, Algorithm Aversion (*Journal of Experimental Psychology: General*, 2015): https://psycnet.apa.org/doi/10.1037/xge0000033
+- Peppard, Ward &amp; Daniel, Managing the Realization of Business Benefits from IT Investments (*MIS Quarterly Executive*, 2007): https://aisel.aisnet.org/misqe/vol6/iss1/3/
+- Hochstein et al., Customer success management, customer health, and retention in B2B industries (*International Journal of Research in Marketing*, 2023): https://doi.org/10.1016/j.ijresmar.2023.09.002
+
 ## Maintenance rule
 
 Every substantial factual revision should record its source in `research-data.js`,

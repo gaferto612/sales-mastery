@@ -593,3 +593,10 @@ drills, 4 capstones, 17 cases, 43 research notes, 149,854 module words.
 - Added scored `Strong partial exemplar & anti-exemplar` callouts to Modules 31–34 (completing M31–42 exemplar coverage).
 - Rebalanced `assessment-data.js` answer positions from `[26, 143, 3]` (83% Option B bias) to `[58, 57, 57]` and strengthened short distractors so zero high-skew (`>= 2.1x`) length giveaways remain.
 - Removed 9 untracked one-off temporary scripts from `tools/` and added HTML tag balance, M31–42 exemplar, and assessment distribution checks to `tools/validate-course.mjs`.
+
+## 2026-12-20 (Phase 2) — Multi-disciplinary research, cognitive-science & philosophy optimization
+- Added scaffolded **Self-Explanation & Transfer Check** (`#module-reflection`, persisted to `learningState.modules[id].reflection`) grounded in Bisra et al. (2018, *g* = 0.55) and Barbieri et al. (2023, *g* ≈ 0.48–0.50).
+- Added portable **Learning Portfolio Export (`.md`)** and **JSON Backup / Restore** across `learning.js` and `styles.css`.
+- Added Section `5B` to `module-12.html`: epistemic integrity, Frankfurt's (2005) distinction between lying and epistemic indifference, and the FTC Symmetry Test (`exit <= entry` friction).
+- Added Section `4B` to `module-14.html` citing Luo, Tong, Fang & Qu (2019, *Marketing Science*) on the ~79.7% AI chatbot disclosure penalty and AI-mediated buyer pre-vetting.
+- Added Algorithm Aversion callout and citation (Dietvorst, Simmons & Massey, 2015, *JEP: General*) to `module-15.html` and verified `Hochstein et al. (2023)` exact DOI (`10.1016/j.ijresmar.2023.09.002`) across `module-11.html`, `EVIDENCE.md`, and `RESEARCH.md`.

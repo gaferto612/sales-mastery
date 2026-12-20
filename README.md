@@ -61,9 +61,9 @@ Otherwise, clone the repo and open `index.html` in a browser for source-level br
 Plus:
 
 - **Learning paths &amp; multi-facet filters** — Core Seller, B2C &amp; Retail, B2B &amp; Enterprise, Founder &amp; SaaS, and Sales Leader, filterable by level, track (core vs. optional lens), status, and diagnostic entry routing
-- **Applied knowledge checks &amp; rubric self-grading** — four scenario-based assessment questions in every module, interactive dimension-level rubric scoring, and a progressive-disclosure retrieval check inside each lesson
-- **Spaced review &amp; labs** — 1–3–7–21 day review scheduling, interleaved cross-level retrieval, and an interactive Brier-score forecast calibration lab in Module 39
-- **Private study tools** — device-local notes, bookmarks, and progress
+- **Applied knowledge checks, self-explanation &amp; rubric self-grading** — four scenario-based assessment questions in every module, a scaffolded self-explanation prompt, interactive dimension-level rubric scoring, and a progressive-disclosure retrieval check inside each lesson
+- **Spaced review, labs &amp; portable portfolio** — 1–3–7–21 day review scheduling, interleaved cross-level retrieval, an interactive Brier-score forecast calibration lab in Module 39, and one-click Markdown portfolio export / JSON backup &amp; restore
+- **Private study tools** — device-local notes, bookmarks, reflections, and progress
 - **Exercises** — 20 drills tied to the modules
 - **Capstones** — four role-based projects with a shared scoring rubric
 - **Case Studies** — 17 clearly labeled real, composite, and illustrative scenarios

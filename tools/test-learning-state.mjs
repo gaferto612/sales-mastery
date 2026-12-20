@@ -117,6 +117,7 @@ const reviewCheck = run(
         '01': {
           status: 'practice_completed',
           lessonRead: true,
+          reflection: 'Asking about variation isolates the mechanism rather than symptoms.',
           knowledgeCheck: { passed: true, score: 4, total: 4, attempts: 1 },
           practice: { completed: true, selfAssessed: false, rubric: { Accuracy: 2 } },
         },
@@ -127,6 +128,10 @@ const reviewCheck = run(
 );
 assert(reviewCheck.salesMasteryReviews['01'].count === 1, 'Scheduled review entry was lost');
 assert(reviewCheck.salesMasteryLearningState.modules['01'].practice.rubric.Accuracy === 2, 'Rubric self-score was lost on reopen');
+assert(
+  reviewCheck.salesMasteryLearningState.modules['01'].reflection.includes('variation'),
+  'Self-explanation reflection was lost on reopen'
+);
 
 console.log(JSON.stringify({
   migration: 'pass',
