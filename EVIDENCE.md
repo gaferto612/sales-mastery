@@ -539,6 +539,46 @@ Source: <https://hunter.io/the-state-of-cold-email>
 
 ---
 
+## 20. CRM data quality and forecast inspection: hygiene before agents
+
+**[V] Salesforce, *State of Sales* 7th ed. (n=4,050, 22 countries incl. Denmark;
+fielded Aug–Sep 2025, published 3 Feb 2026).** **51%** of leaders with AI say
+disconnected systems slow AI initiatives; **74%** focus on data cleansing; high
+performers prioritise hygiene **79% vs 54%**. Average seller **40%** of time selling
+(Gen Z 35%, ~2h/week manual entry). Vendor survey — Salesforce sells Agentforce;
+direction converges with HubSpot/Gartner/McKinsey, magnitudes vendor-observed.
+Source: <https://www.salesforce.com/news/stories/state-of-sales-report-announcement-2026>
+
+**[V] HubSpot 2026 (1,000+ US decision-makers; 300+ global revenue leaders).**
+**72%** say tools cannot access complete accurate revenue data; **43%** lose
+6–10h/month reconciling (22% lose 11–20h). Source: <https://blog.hubspot.com/sales/AI-in-sales>
+
+**[V] Forecast reality.** Median quarterly miss **13–17%**, ~**7%** of teams at 90%+,
+improvement **~3pp since 2020** (Gartner/Forrester 2025 as secondarily reported; no
+primary methodology published for the 3pp — quote as "reported", always with the
+accuracy definition: taken when, vs what, horizon, tolerance). Vendor "95% accuracy"
+typically denotes a tolerance band, not accuracy.
+
+**[V] Signals.** MAPs 35% vs 28%, 20–35d faster, buyer-owned milestones 20%,
+security most delayed 34% (Revspire). DSRs: 16 repeat visits, 7+ contacts → 7×
+engagement, ~48% never engage (SalesHood). CI guidance +35% win association, no
+controls; credible mechanism is 100% coverage vs 5–10% manual review (Gong Labs 2024).
+
+**[L] Legal floor for CRM AI.** GDPR: documented lawful basis per source; objection
+to direct marketing absolute with cross-system suppression; legitimate interest does
+not replace Markedsføringsloven §10 consent. Article 50 disclosure for buyer-facing
+AI from 2 Aug 2026. Worker monitoring/evaluation AI is Annex III 4(b) high-risk;
+duties deferred to 2 Dec 2027 (Reg. (EU) 2026/1744); workplace emotion recognition
+prohibited now. Danish recording: inform first, purpose/basis, opt-out or active
+consent for training, fixed deletion (Datatilsynet, Apr 2024).
+
+**Course consequence:** Module 13A operationalises Modules 23/39 — buyer-evidence
+gates with expiry, threshold-derived forecast categories, layered coverage, Brier
+publication, send-time suppression, and a Mon/Wed/Fri cadence. AI-saved time
+(Gartner n=210: 4.8h/week, 72% low reinvestment, V) is reinvested by name or it
+evaporates.
+
+---
 ## Maintenance
 
 When a module states a number, that number belongs here with its class letter, its source,

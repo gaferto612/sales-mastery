@@ -104,7 +104,7 @@ Weeks are counted from first contact. This is the spine every module box refers 
 | **8** | Tom asks a chatbot to compare vendors before writing requirements. Stafford ranks first on published reporting documentation; Cadence ranks third, described as "AI-powered scheduling" and credited with a real-time audit export it does not have | 14A, 32 |
 | **9** | Tom writes requirements. Reporting weighted 25%, which favours Stafford. Graham Hale privately objects. Alex walks the chatbot output with Tom and Priya, correcting the audit claim against Cadence first, and leaves the validation pack (06:40 mechanism, API prerequisite, pricing structure, comparables with limits) | 06, 23, 14A |
 | **12** | Business case built *with* Priya using Brayford's own numbers | 34, 19 |
-| **14–20** | **The stall.** Agreement, no movement. Six weeks. Nothing is wrong with the case | **09**, 21, 27 |
+| **14–20** | **The stall.** Agreement, no movement. Six weeks. Nothing is wrong with the case | **09**, 21, 27, 13A |
 | **16** | Alex asks Tom the question he has been avoiding. Tom admits he has no route to Elaine | 27, 23 |
 | **18** | **Dev Osei surfaces.** IG review nobody had scheduled. Would have killed it at signature | 06, 38 |
 | **20** | Nadia Kaur enters with a 15% savings mandate. Security pack already sent in week 12 | 24, 08 |
@@ -116,6 +116,10 @@ Weeks are counted from first contact. This is the spine every module box refers 
 | **Month 14** | **Priya leaves.** Successor inherits a cost line with no context | 11, 27 |
 | **Month 15** | Successor asks a chatbot whether the incumbent is worth renewing. Cadence's citable record (dated mechanism page, IG documentation, published pricing) holds; Alex's hybrid outreach offers a line-by-line validation meeting, including where year one fell short | 14A, 11, 05A |
 | **Month 18** | Renewal and expansion to all 18 sites | 11, 37 |
+
+### Module 13A addition — the CRM record vs belief (Weeks 12–20)
+
+At week 14 the CRM, scored three-state, shows Metrics confirmed, Economic Buyer assumed (Elaine named, no meeting, Tom deflecting), Paper Process unknown (Dev/IG unscheduled) — Best Case at base rate, while Alex forecasts Most Likely. The week 14–20 stall is an uninspected record. The week 16 economic-buyer-access question and week 18 Dev surfacing are the inspection actions Table 2 thresholds would have forced at week 14. The signed scope (£312k/4 sites) follows facts readable in the record by week 14.
 
 ---
 
