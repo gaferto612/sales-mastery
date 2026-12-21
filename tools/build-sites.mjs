@@ -23,8 +23,12 @@ fs.writeFileSync(
 
 const files = fs.readdirSync(staticOutput);
 if (!files.includes('index.html')) throw new Error('Static build is missing index.html');
-if (files.filter(file => /^module-\d{2}\.html$/.test(file)).length !== 43) {
-  throw new Error('Static build must contain all 43 module pages');
+const courseData = fs.readFileSync(path.join(root, 'course-data.js'), 'utf8');
+const expectedModules = Number(courseData.match(/stats:\{modules:(\d+)/)?.[1]);
+if (!Number.isInteger(expectedModules)) throw new Error('Static build could not read stats.modules from course-data.js');
+const modulePages = files.filter(file => /^module-\d{2}[a-z]?\.html$/.test(file)).length;
+if (modulePages !== expectedModules) {
+  throw new Error(`Static build must contain all ${expectedModules} module pages (found ${modulePages})`);
 }
 
 console.log(`Built ${files.length} static assets and the Sites worker adapter.`);
