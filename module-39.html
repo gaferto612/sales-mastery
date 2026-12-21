@@ -68,7 +68,8 @@
 </tbody>
 </table>
 </div>
-<p><strong>RevOps Audit Rule:</strong> An opportunity cannot advance to Stage 4 simply because an AE feels good about a demo. If Security sign-off or Legal redlines are missing, the deal MUST remain in Stage 3 regardless of projected close date.</p></section>
+<p><strong>RevOps Audit Rule:</strong> An opportunity cannot advance to Stage 4 simply because an AE feels good about a demo. If Security sign-off or Legal redlines are missing, the deal MUST remain in Stage 3 regardless of projected close date.</p>
+<p><em>The expected stage ages in this dictionary (7–14 days, 21–45 days, and so on) are <strong>illustrative worked-example figures</strong> (class F) showing the form of a stage-age standard. Replace them with your own median stage ages by segment; no external benchmark makes 14 days right for your cycle.</em></p></section>
 
 <section id="crm-hygiene"><h2>5. CRM hygiene as a data quality problem</h2>
 <p>A sophisticated RevOps architecture is useless if the underlying CRM data is corrupted by manual entry delays, fabricated activity logs, or stale opportunity statuses. The advent of AI-driven forecasting and revenue intelligence tools has magnified this issue: artificial intelligence amplifies data quality; it does not correct it. This is the classic "garbage-in, garbage-out" (GIGO) paradox.</p>
@@ -77,7 +78,7 @@
 
 <div class="callout tip">
 <div class="callout-label">What the research shows: AI and Data Quality</div>
-<p>Research into the effectiveness of AI in sales forecasting (e.g., Syam &amp; Sharma, 2018) indicates that machine learning models degrade rapidly in accuracy when trained on inconsistently logged CRM data. The models learn the sellers' bad habits—such as the tendency to push close dates to the end of the month—rather than the actual underlying buying signals.</p>
+<p>Research into the effectiveness of AI in sales forecasting (e.g., Syam &amp; Sharma, 2018; class R) indicates that machine learning models degrade rapidly in accuracy when trained on inconsistently logged CRM data. The models learn the sellers' bad habits—such as the tendency to push close dates to the end of the month—rather than the actual underlying buying signals.</p>
 </div>
 </section>
 
@@ -100,7 +101,8 @@
 </tbody>
 </table>
 </div>
-<p><strong>Velocity Insight:</strong> Reducing sales cycle length from 90 days to 60 days increases overall revenue output by 50% without requiring a single additional marketing lead.</p></section>
+<p><strong>Velocity Insight:</strong> Reducing sales cycle length from 90 days to 60 days increases overall revenue output by 50% without requiring a single additional marketing lead.</p>
+<p><em>Every threshold in the table above — Stage 2→3 &gt;60%, Stage 4→5 &gt;80%, slippage &lt;15%, Brier &lt;0.10, the $15,000–$50,000/day velocity range — is an <strong>illustrative worked-example figure</strong> (class F), not a researched benchmark. The formulas are definitions; the targets must be calibrated from your own stage-conversion base rates (Lawrence et al. 2006; class R) before they can diagnose anything. Quoting these thresholds as industry standards would be exactly the uncalibrated-confidence failure this module teaches against.</em></p></section>
 
 <section id="metrics-vs-indicators"><h2>7. Activity metrics versus leading indicators</h2>
 <p>Sales leadership frequently conflates activity metrics with leading indicators. This conceptual error drives toxic sales cultures where reps optimize for volume over value.</p>
@@ -124,7 +126,8 @@
 </tbody>
 </table>
 </div>
-<p><strong>Calibration Audit:</strong> Brier scoring evaluates forecast precision. If an AE categorizes 10 deals at 80% probability ("Commit") and only 4 close, their actual win rate is 40%. RevOps applies an automated calibration haircut to that AE's future forecasts until their precision improves.</p></section>
+<p><strong>Calibration Audit:</strong> Brier scoring evaluates forecast precision. If an AE categorizes 10 deals at 80% probability ("Commit") and only 4 close, their actual win rate is 40%. RevOps applies an automated calibration haircut to that AE's future forecasts until their precision improves.</p>
+<p><em>The win-probability bands in this matrix (85–95% Commit, 60–75% Most Likely, 30–45% Best Case, 10–20% Pipeline) are <strong>illustrative worked-example figures</strong> (class F). In a live system each band is replaced by the observed base rate for deals meeting those buyer-evidence criteria in your own pipeline; the Brier targets are then scored against those base rates, not against the printed bands.</em></p></section>
 
 <section id="calibration-lab"><h2>8A. Interactive Forecast Calibration Lab</h2>
 <p>Lawrence, Goodwin, O'Connor &amp; Önkal (2006, <em>International Journal of Forecasting</em> — Class <strong>R</strong>) emphasize that judgmental forecasts add value when anchored in base rates, disconfirming evidence, and post-period calibration review rather than optimism. Stage labels record process evidence, not fixed win probabilities.</p>
@@ -283,6 +286,23 @@
 <p><strong>Immediate action:</strong> Conduct a buyer-evidence audit on every deal in your current quarter's "Commit" forecast. Verify that signed Mutual Action Plans, Security clearances (Gate 2), and Legal redline reviews (Gate 4) are documented in the CRM for 100% of committed opportunities.</p>
 <p><strong>Related modules:</strong> <a href="module-35.html">35 · Account &amp; Territory Strategy</a>, <a href="module-36.html">36 · Buying Groups, Consensus &amp; Decision Enablement</a>, <a href="module-37.html">37 · Commercial Acumen, Pricing &amp; Packaging</a>, and <a href="module-38.html">38 · Proposals, RFPs, Security &amp; Contracting</a>.</p>
 </section>
+<div class="evidence-grades">
+<h3>Evidence grades in this module</h3>
+<p>Grades follow EVIDENCE.md: <strong>R</strong> peer-reviewed research, <strong>L</strong> law, regulator guidance or official standard, <strong>V</strong> vendor/practitioner dataset, <strong>F</strong> practitioner framework, <strong>X</strong> claim that failed replication or lacks support. Worked-example and composite-case numbers are illustrative unless a row grades them otherwise.</p>
+<div class="table-wrapper">
+<table>
+<thead><tr><th>Claim</th><th>Grade</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Stage ages, conversion thresholds, Brier targets, win-probability bands</td><td>(class F)</td><td>Illustrative worked-example figures — calibrate from own base rates</td></tr>
+<tr><td>Calibration feedback improves judgmental forecasts</td><td>(class R)</td><td>Lawrence, Goodwin, O'Connor &amp; Önkal (2006)</td></tr>
+<tr><td>ML forecasting degrades on inconsistently logged CRM data</td><td>(class R)</td><td>Syam &amp; Sharma (2018)</td></tr>
+<tr><td>Brier scoring and calibration audit method</td><td>(class R)</td><td>Forecasting literature (Tetlock 2005; Lawrence et al. 2006)</td></tr>
+<tr><td>Pipeline velocity equation</td><td>(class F)</td><td>Definitional arithmetic</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
 <section id="further-reading"><h2>14. Further reading &amp; academic context</h2>
 <p>Expand your revenue operations expertise with these foundational texts and research papers. This selection bridges rigorous academic analysis with tactical operational blueprints.</p>
 <ul class="citation-list">
