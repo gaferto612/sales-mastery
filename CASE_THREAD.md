@@ -1,4 +1,4 @@
-# The Brayford Thread — one deal, forty-four modules
+# The Brayford Thread — one deal, forty-eight modules
 
 This is the continuity reference for the case thread that runs through every module. Each
 module contains an **"Applied to the Brayford deal"** box showing how that module's specific
@@ -202,5 +202,5 @@ and modules must not pretend otherwise:
 ## 8. Maintenance
 
 If a module box adds a stakeholder, a date, or a number, record it here in the same edit.
-Continuity across forty-four modules is only achievable if this file is the single source of
+Continuity across forty-eight modules is only achievable if this file is the single source of
 truth — a contradiction between two modules is a defect, not a variation.

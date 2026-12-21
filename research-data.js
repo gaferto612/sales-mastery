@@ -1,4 +1,4 @@
-/* Evidence notes aligned one-to-one with the 44-module curriculum (178 assessment questions). */
+/* Evidence notes aligned one-to-one with the 48-module curriculum (202 assessment questions). */
 window.SALES_MASTERY.research=(()=>{const sources={"churchill":{title:"Churchill et al. (1985) — salesperson performance meta-analysis",url:"https://journals.sagepub.com/doi/10.1177/002224378502200201"},
 "verbeke":{title:"Verbeke, Dietz & Verwaal (2011) — contemporary sales performance meta-analysis",url:"https://link.springer.com/article/10.1007/s11747-010-0211-8"},
 "adaptive":{title:"Franke & Park (2006) — adaptive selling and customer orientation meta-analysis",url:"https://doi.org/10.1509/jmkr.43.4.693"},
