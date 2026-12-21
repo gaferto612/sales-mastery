@@ -43,16 +43,27 @@ Source: <https://link.springer.com/article/10.1007/s11747-010-0211-8>
 
 ## 2. Buyer indecision, not competitor preference, is the main loss
 
-**[V/R] Dixon & McKenna, *The JOLT Effect* (2022).** Analysis of ~2.5 million recorded sales
-conversations. Of deals lost to "no decision," roughly **56%** involved a buyer who wanted
-to change but could not carry the decision through — indecision rather than satisfaction
-with the status quo. The mechanism the authors name is **omission bias**: people fear an
-error of commission (choosing wrongly) more than an error of omission (failing to act).
+**[V] Dixon & McKenna, *The JOLT Effect* (2022).** **56% of no-decision losses in one vendor
+corpus (2.5M+ Tethr conversations, Dixon & McKenna 2022)** involved a buyer who wanted to
+change but could not carry the decision through — indecision rather than satisfaction with
+the status quo. The percentage is graded **V only**: it is author-reported from a proprietary
+corpus, not peer reviewed and not independently replicated.
 
-*Boundary condition:* this is a proprietary practitioner dataset, not a peer-reviewed
-sample, and the population skews to recorded B2B software conversations. The *mechanism*
-(omission bias, ambiguity aversion) is independently supported in decision research; the
-*percentage* should be treated as one dataset's estimate, not a universal constant.
+**[R] Mechanism (separate from the percentage).** The mechanism the authors name is
+**omission bias**: people fear an error of commission (choosing wrongly) more than an error
+of omission (failing to act). Omission bias and ambiguity aversion are independently
+supported in decision research; that R-grade support covers the *mechanism*, not the 56%
+figure.
+
+**[V] FOMO backfire and corroboration.** In the JOLT research programme, amplifying
+FOMO / cost-of-inaction with indecisive buyers backfires **~87% of the time** (V). RAIN Group
+(2025) reports **48% of sellers** name buyer indecision as the top closing obstacle (V) —
+seller-reported corroboration of salience, not an independent measurement of the 56%.
+
+*Boundary condition:* proprietary practitioner dataset, population skewing to recorded B2B
+software conversations. Treat 56% as one dataset's estimate with the denominator above —
+never as "56% of objections" or "56% of all deals" (the same corpus reports 40–60% of
+qualified opportunities ending in no decision at all).
 
 **Course consequence:** the classic seller reflex — add more urgency, add more ROI — is the
 wrong medicine for indecision, because it raises the perceived stakes of getting it wrong.
@@ -64,16 +75,32 @@ and de-risking the decision (see Module 09 and Module 10).
 ## 3. Influence principles replicate unevenly
 
 **[R] Social proof / conformity** is the strongest of Cialdini's principles empirically.
-Bond's (2005) meta-analysis of 125 Asch-type studies found a weighted mean effect around
-*d* = 0.89; a 2023 replication by Franzen & Mader reproduced conformity rates close to
-Asch's original ~33%.
+Bond's (2005) meta-analysis of 125 Asch-type studies found a weighted mean effect of
+**g ≈ 0.89** (Hedges' g against no-pressure controls — label the metric g, not d; the set is
+heterogeneous, median study 1966). Franzen & Mäder (2023, *PLOS ONE*, N=210) reproduced
+conformity errors of **33% without incentives, falling to 25% with incentives** — the most
+commercially relevant boundary: real stakes reduce conformity, so lab conformity rates
+overstate what a buyer with budget on the line will do.
 
-**[R] Scarcity** replicates but modestly. A 2023 meta-analysis in *Psychology & Marketing*
-(Ladeira et al.) found a mean product-scarcity effect of **r ≈ 0.28** (95% CI 0.22–0.32),
-i.e. real but small-to-moderate, and highly moderated by product type and perceived
-authenticity of the scarcity signal. Manufactured scarcity that buyers detect reverses the
-effect via reactance.
+**[R] Scarcity** replicates but modestly. Ladeira et al. (2023, *Psychology & Marketing*)
+found a pooled product-scarcity effect of **r = 0.2776** (95% CI [0.2243, 0.3209]), i.e. real
+but small-to-moderate. The load-bearing moderator is scarcity type: **excessive-demand
+scarcity (0.55) outperforms restricted-supply scarcity (0.19)**, with further moderation by
+product type and perceived authenticity. *Outcome bound:* the underlying outcomes are
+consumer purchase decisions and intentions in product contexts; B2B scarcity (capacity,
+cohort, implementation calendar) is an extrapolation from that base, not a direct
+measurement. Manufactured scarcity that buyers detect reverses the effect via reactance.
 Source: <https://onlinelibrary.wiley.com/doi/full/10.1002/mar.21816>
+
+**[R] Loss aversion — direction robust, ratio context-dependent.** Brown, Imai, Vieider &
+Camerer (*Journal of Economic Literature*, 2024; 607 estimates) report a mean loss-aversion
+coefficient of **λ = 1.955** (95% CI [1.82, 2.10]), bias-adjusted to **≈1.73–1.74**; the
+analysis rules out both λ = 1 (no loss aversion) and the textbook 2.25. Walasek et al.
+(2024), refitting raw choice data, estimate **λ = 1.31** [1.10, 1.53]. The honest summary:
+losses do loom larger than equivalent gains on average, but the multiplier is not a
+constant — quote λ≈1.96 (≈1.73 bias-adjusted; ≈1.31 in raw-data refits) and **never use
+"2:1" as a multiplier in a business case**.
+Source: <https://www.aeaweb.org/articles?id=10.1257%2Fjel.20221698>
 
 **Course consequence:** the course teaches influence principles as **compressed evidence
 about a real situation**, not as levers. Social proof is legitimate when the comparable is
@@ -85,67 +112,121 @@ Module 02 and Module 12.
 
 ## 4. Conversation structure: what recorded calls show
 
-**[V] Gong / conversation-intelligence datasets.** Across large recorded-call corpora
-(hundreds of thousands of B2B calls):
+**[V] Gong Labs conversation-intelligence dataset (519,291 discovery calls; 2019–20
+vintage — pre-AI-buying era, date-stamp it when quoting).** Across that corpus:
 
-- Talk-to-listen ratio on won discovery calls clusters near **46/54** (seller talks less).
-- Discovery calls that convert tend to contain roughly **11–14 questions**; both far fewer
-  and substantially more (≈20+) associate with worse outcomes — interrogation is not
-  discovery.
-- **Speaker switches per minute** correlate with follow-up meetings more reliably than
-  raw talk time: the signal is genuine dialogue, not seller silence.
+- Talk-to-listen ratio for top performers on discovery calls clusters near **46/54**
+  (seller talks less).
+- Discovery calls that convert tend to contain roughly **11–14 targeted questions**; both
+  far fewer and substantially more (≈20+) associate with worse outcomes — interrogation is
+  not discovery. **C-suite exception: 4–8 questions (optimum ~4)** — executive calls that
+  convert ask far fewer, sharper questions; do not apply the 11–14 range to C-suite
+  conversations.
+- **Speaker switches per minute** (≈3.2/min in the corpus) correlate with follow-up
+  meetings more reliably than raw talk time: the signal is genuine dialogue, not seller
+  silence.
 - Winning calls tend to explore **3–4 customer problems**, not one and not ten.
 
-*Boundary condition:* vendor datasets, observational, not randomized. Confounded by deal
+*Boundary condition:* vendor dataset, observational, not randomized. Confounded by deal
 quality (good-fit buyers talk more because they care). Treat these as **diagnostic ranges
 for coaching**, never as targets to game. A seller who hits 46/54 by saying nothing useful
-has learned nothing.
+has learned nothing. Later vendor claims tying AI deal guidance to higher win rates (e.g.
+Gong Labs 2024, 1M+ opportunities) remain V-grade: measured on the vendor's own users with
+no control groups; the defensible mechanism is 100% call coverage versus 5–10% manual
+review, not a proven causal lift.
 Source: <https://www.gong.io/blog/talk-to-listen-conversion-ratio>
 
 ---
 
 ## 5. The buying group and the seller's shrinking share of attention
 
-**[V/F] Gartner B2B buying research.** Typical enterprise buying groups run **6–10 people**,
-and can exceed 15 in large or regulated purchases. Buying groups spend roughly **17% of
-total purchase time** meeting with any potential supplier — and when that time is split
-across a shortlist, a single supplier may get around **5%**. Roughly **55% of buyers**
-report encountering an overwhelming volume of trustworthy-but-conflicting information.
+**[V] Forrester, *State of Business Buying 2026* (2025 Buyers' Journey Survey, ~18,000
+buyers in the underlying programme).** A typical purchase involves **13 internal
+stakeholders + 9 external influencers**. Counting rule matters: Forrester counts the wider
+network (vote / veto / influence), where older Gartner figures counted decision-makers in
+the room — the gap is the offstage influencers, and it is why the undated "6–10 people"
+figure is retired as the citable headline. **Procurement is a decision-maker from the start
+in 53% of buying cycles**, scrutinizing efficiency as well as price. Purchases involving
+genAI features involve roughly twice as many people (**~14 vs 7**).
+Source: <https://www.forrester.com/press-newsroom/forrester-2026-the-state-of-business-buying/>
 
-*Boundary condition:* Gartner survey research, self-reported time allocation, enterprise
-technology skew.
+**[V] 6sense 2025 Buyer Experience Report (nearly 4,000 buyers, NA/EMEA/APAC).**
+**94%** of buyers used LLMs in the journey; **94%** had ranked preferred vendors before
+first contact; the winning vendor was on the Day-One shortlist in **95%** of deals and the
+pre-contact favourite won **~77–80%**; buyers evaluated **5.1 vendors** on average, first
+contacted a seller at **61%** of the journey (the old "70/30" is now "60/40"; the CEB 2012
+"57%" figure is history, not current fact), and the average cycle ran **10.1 months**.
+6sense sells intent data — direction credible, exact percentages vendor-observed.
+Source: <https://6sense.com/science-of-b2b/buyer-experience-report-2025>
+
+**[V] Gartner, May 2026 validator survey (n=645 B2B buyers, fielded Aug–Sep 2025).**
+**67%** prefer a rep-free experience and **70%** prefer fully digital self-service — yet
+**69% prefer to validate AI-generated insights with sales reps**. Buyers used an average of
+**7 information sources**; **45%** used GenAI. Misleading information is now distrusted
+almost evenly: **51%** say they are more likely to encounter it from GenAI, **49%** from a
+sales rep. In Gartner's CSO research (V), humans beat GenAI by **+39pp** on "understands my
+needs" and **+32pp** on confidence/trust. The seller's surviving role is validator and
+meaning-maker, not information source.
+Source: <https://www.gartner.com/en/newsroom/press-releases/2026-05-20-gartner-survey-finds-sixty-nine-percent-of-b-two-b-buyers-turn-to-sales-reps-to-validate-ai-generated-insights>
+
+**[V] G2, *The Answer Economy* (March 2026, n=1,076 B2B software decision-makers).**
+**51%** start their research with an AI chatbot more often than Google, and **69%** report
+a chatbot surfaced information that led them to choose a different vendor than expected.
+Scope: B2B *software* buyers — keep that qualifier when quoting.
+Source: <https://images.g2crowd.com/uploads/attachment/file/1966486/Answer-Economy-Report-Q1-FY27.pdf>
+
+**[V] Retained pre-AI Gartner figures — date-stamped, not current.** Buying groups spent
+roughly **17% of total purchase time** with suppliers, ~**5% per supplier** (Gartner 2019,
+n=750). Two separate sense-making items must not be conflated (Gartner 2019, n=1,174):
+**55%** reported an "overwhelming amount of trustworthy information" and **44%** found
+information "trustworthy but contradictory." Both predate the AI-buying era; quote them
+with year and n, or use the 2025–2026 replacements above.
+Source: <https://www.gartner.com/en/sales/trends/challenger-make-sense-of-sense-making>
+
+*Boundary condition:* analyst/vendor surveys, self-reported preferences and time
+allocation, enterprise-technology skew. Percentages from different surveys use different
+question wording (e.g. 6sense's 94% "any LLM use" vs Gartner's 45% stricter wording) —
+quote the question with the number.
 
 **Course consequence:** the design implication is severe and is the backbone of Modules 06,
-36, and 25. If you get 5% of the buying group's time, the artifact you leave behind — the
-one they circulate when you are not in the room — is doing more of your selling than you
-are. Sense-making (helping the group reconcile conflicting information) outperforms
-volume of information.
-Source: <https://www.gartner.com/en/sales/trends/challenger-make-sense-of-sense-making>
+36, and 25. Preference is largely formed before first contact, so the artifact you leave
+behind — the one they circulate when you are not in the room — and your ability to validate
+and reconcile what buyers found across ~7 sources do more of your selling than your pitch
+does. Sense-making outperforms volume of information.
 
 ---
 
-## 6. Negotiation: anchoring is real but smaller than folklore says
+## 6. Negotiation: first offers move value — and charge for it
 
-**[R] Orr & Guthrie (2005) meta-analysis** reported a correlation of about **r = .50**
-between first offers and final outcomes — described by the authors as small-to-moderate by
-Cohen's conventions once anchor-strength is accounted for. Individual lab studies show far
-larger effects: Galinsky & Mussweiler (2001) found *r* = .85 between first offer and
-settlement in a chemical-plant simulation.
+**[R] Petrowsky et al. (2025), *Organizational Behavior and Human Decision Processes*
+191:104448 — the anchoring anchor.** Pre-registered meta-analysis (90 studies, 374 effects,
+N=16,334) plus two pre-registered experiments (N=2,121):
 
-*Boundary conditions that matter more than the headline:*
+- First-mover advantage: **g = 0.42**.
+- First-offer magnitude ↔ agreement value: **r = 0.62**.
+- Ambitious vs moderate first offers: **g = 1.14** on value obtained.
+- Costs of ambition: more impasses (**g = −0.42**) and worse counterpart subjective value
+  (**g = −0.40**), driven by anger; benefits run through selective accessibility.
+- Complexity moderates: more issues → smaller effects. Heterogeneity is high
+  (**I² 84–97%**) — the average is real, any single negotiation's effect varies widely.
 
-- The original meta-analysis included only ~19 effects and mixed anchors unrelated to
-  first offers.
-- Later work (2023–2025 syntheses) documents **costs** of aggressive first offers:
-  worse subjective value, lower counterpart satisfaction, and higher impasse rates —
-  which matter enormously when the "negotiation" is the start of a multi-year
-  subscription relationship rather than a one-shot sale.
-- Anchoring effects shrink as counterpart **information and expertise** increase. Against a
-  professional procurement team with market data, the anchor is a starting position, not a
-  spell.
+Teach the **three-outcome frame**: every first offer trades off (1) value obtained,
+(2) impasse risk, and (3) subjective value. In multi-year subscriptions, subjective value
+is a renewal variable, not a soft extra.
+Source: <https://doi.org/10.1016/j.obhdp.2025.104448>
+
+**[R] Orr & Guthrie (2005/2006) — retained as the secondary, corrected citation.** Their
+meta-analysis reported **r = .497 (≈.50)** between first offers and outcomes across 19
+simulated-negotiation results. By Cohen's correlation benchmarks (.10/.30/.50) that is a
+**large** correlation — not "small-to-medium" — but it comes from small, single-issue
+simulations (Galinsky & Mussweiler 2001 found r = .85 in one chemical-plant simulation
+with small MBA samples), and field effects shrink as counterpart **information and
+expertise** increase. Against a professional procurement team with market data, the anchor
+is a starting position, not a spell.
 
 **Course consequence:** Module 08 teaches preparation (BATNA, reservation value,
-trade variables) as the dominant term and anchoring as a secondary, context-dependent one.
+trade variables) as the dominant term and the first offer as a three-outcome decision —
+ambitious enough to anchor value, defensible enough to avoid impasse and anger.
 Sources: <https://www.sciencedirect.com/science/article/pii/S0749597825000603>,
 <https://link.springer.com/article/10.1007/s10726-023-09813-5>
 
@@ -153,14 +234,22 @@ Sources: <https://www.sciencedirect.com/science/article/pii/S0749597825000603>,
 
 ## 7. Hiring: what predicts sales performance before you hire
 
-**[R] Schmidt & Hunter (1998); Schmidt, Oh & Shaffer (2016) update.** The 2016 revision
-lowered several magnitudes — notably work-sample validity — but preserved the ordinal
-ranking. Highest multivariate validity combinations reported: GMA + integrity test (≈.65),
-GMA + work sample (≈.63), GMA + structured interview (≈.63). Persistently near the bottom:
-unstructured interviews, years of experience, years of education.
+**[R] Schmidt & Hunter (1998), *Psychological Bulletin*; Schmidt, Oh & Shaffer (2016)
+update — a working paper, graded R with that caveat.** The combinations **.65/.63/.63**
+(GMA + integrity ≈.65, GMA + work sample ≈.63, GMA + structured interview ≈.63) are the
+**1998** figures, not 2016. The 2016 working paper reports different magnitudes and a
+different ranking: **GMA + integrity .78**, **GMA + structured interview .76**, GMA alone
+.65 — and standalone work-sample validity **fell from .54 to .33**, dropping generic work
+samples out of the top combinations. The ordinal ranking did **not** preserve. Persistently
+near the bottom in both: unstructured interviews, years of experience, years of education.
 
-**Course consequence:** Module 41 builds hiring on structured work samples with behaviorally
-anchored rating scales, and treats "great in the interview" as the weakest available signal.
+**Course consequence:** Module 41 may no longer justify work-sample-first hiring on
+Schmidt's authority. Sales work samples must be re-justified on job-specific grounds
+(a scored sales simulation is not a generic work sample and may outperform one), while
+structured interviews and GMA-based combinations carry the strongest general validity.
+"Great in the interview" (unstructured) remains the weakest available signal. Any
+optimism/personality screen added on top needs its own validity and adverse-impact
+justification — Schmidt supplies neither.
 Source: <https://home.ubalt.edu/tmitch/645/session%204/Schmidt%20&%20Oh%20validity%20and%20util%20100%20yrs%20of%20research%20Wk%20PPR%202016.pdf>
 
 ---
@@ -187,34 +276,43 @@ as the primary instruments, and treats NPS as one weakly-calibrated signal among
 
 ## 9. SaaS operating benchmarks (2024–2025 medians)
 
-**[V] Composite of KeyBanc, Benchmarkit, Bessemer, ChartMogul, OpenView reporting.**
+**[V] Aleph × Benchmarkit CY2025 (2026 report, n≈198–342), consistent with KeyBanc,
+Bessemer, ChartMogul, and OpenView reporting.**
 
 | Metric | Median | Top quartile |
 |--------|--------|--------------|
 | CAC payback | ~16 months (improving from ~20–25 in 2022–24) | ≤ 6–12 months |
-| SaaS magic number | ~1.37 (2025), up from ~0.90 (2024) | > 1.0 sustained |
-| Blended CAC ratio | ~$1.30 S&M per $1 new ARR | < $1.00 |
-| NRR (at scale) | > 100% is the pass mark, not the goal | 115–130% |
+| SaaS magic number | ~1.37 (2025), up from 0.94 (2024) | > 1.0 sustained |
+| Blended CAC ratio | ~$1.30 S&M per $1 of **net new** ARR (new-customer ratio $1.63) | < $1.00 |
+| NRR (at scale) | **102%** — >100% is the pass mark, not the goal | **≈108%** (CY2025) |
+
+The previously quoted NRR top-quartile band of 115–130% is not the current top quartile;
+it describes older or named high-growth cohorts and must be re-scoped with a year if used
+at all.
 
 *Boundary condition:* survivor-biased vendor surveys, definitional drift (what counts as
-S&M, what counts as new ARR), and heavy skew toward venture-funded North American SaaS.
-Vertical SaaS recovers CAC slower than horizontal (≈18 vs. ≈14 months at the median).
-Use these to sanity-check a model, never to set a target for a business with different
-gross margins.
+S&M, what counts as net new ARR), and heavy skew toward venture-funded North American
+SaaS. Use these to sanity-check a model, never to set a target for a business with
+different gross margins.
 Source: <https://www.benchmarkit.ai/2025benchmarks>
 
 ---
 
 ## 10. Digital conversion: where the money actually leaks
 
-**[V/R] Baymard Institute**, meta-analysis of 50 published cart-abandonment studies plus
-16 years of large-scale checkout usability testing across 300+ top-grossing sites.
+**[V] Baymard Institute** (vendor research — Baymard sells checkout research; state the
+interest when quoting), meta-analysis of 50 published cart-abandonment studies plus
+large-scale checkout usability testing across 300+ top-grossing sites. Reason shares below
+are the current vintage (updated Oct 2026):
 
-- Documented average cart abandonment: **~70%** (mobile ~80%, desktop ~66%).
-- Leading stated reasons: **unexpected extra costs (~48%)**, forced account creation (~26%),
-  payment security concerns (~25%), slow delivery (~23%), long/complex checkout (~22%).
-- The average US checkout contains **~23 form elements** against an optimal **12–14**.
-- Baymard estimates the average large site can gain **~35%** conversion from checkout
+- Documented average cart abandonment: **70.22%** (mobile ~80%, desktop ~66%).
+- Largest stated reason overall: **"just browsing / not ready to buy" (42%)** — excluded
+  from Baymard's fixable-reasons ranking, and itself evidence for diagnosing demand before
+  buying traffic.
+- Leading fixable stated reasons: **extra costs 40%** (down from 48% in older vintages),
+  slow delivery **20%**, trust concerns **~19%**, long/complicated checkout **17%**.
+- The average US checkout contains **23.48 form elements** against an optimal **12–14**.
+- Baymard estimates the average large site can gain **35.26%** conversion from checkout
   redesign alone.
 
 **Course consequence:** Module 03 teaches diagnosis of the *constrained* stage before
@@ -247,6 +345,30 @@ identification are still mandatory. See ICO direct-marketing guidance.
 required *before* the first commercial electronic message. Maximum penalties C$10m
 (organizations) / C$1m (individuals).
 
+**[L] EU — AI Act Article 50 (transparency) + Article 4 (AI literacy), Regulation (EU)
+2024/1689, applying 2 Aug 2026.** Providers of AI systems that interact directly with
+people must inform them they are interacting with AI at the **first interaction** — the
+duty covers professionals as well as consumers, so **B2B buyers count**, and the "obvious
+from context" exception is read restrictively; email, chat, and voice agents are in scope.
+AI-generated or manipulated content must carry machine-readable **marking** (for systems
+placed on the market before 2 Aug 2026, the marking duty transitions to **2 Dec 2026**);
+deployers must disclose **emotion-recognition / biometric categorisation** use and label
+**deepfakes** and public-interest AI-generated text. **Workplace emotion recognition is
+prohibited** outright. Breaches of Article 50 fines reach **€15M or 3% of global turnover**
+(Art. 99). Separately, **Article 4** imposes an AI-literacy duty on providers and deployers,
+in force since **2 Feb 2025**. (The Digital Omnibus deferred Annex III high-risk duties to
+2 Dec 2027; Article 50 was left in force.) Article 50 is a *disclosure* duty — it is not
+permission to contact anyone.
+Sources: <https://artificialintelligenceact.eu/article/50/>,
+<https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai>,
+<https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act>
+
+**[L] Denmark — Markedsføringsloven §10.** Direct marketing by email and similar channels
+requires the recipient's **prior consent** (with a narrow existing-customer exception for
+similar products); the Forbrugerombudsmanden's spam guidance treats B2B marketing to named
+individuals as in scope. For a Denmark-based seller: AI disclosure under Article 50 never
+substitutes for §10 consent — design outreach to satisfy both.
+
 **Course consequence:** Module 05 treats jurisdiction as a **field on the prospect record**,
 not an afterthought, because a single EU or Canadian contact inside a US-designed sequence
 collapses the compliance logic of the whole campaign.
@@ -255,10 +377,15 @@ collapses the compliance logic of the whole campaign.
 
 ## 12. Claims the course explicitly refuses to teach as true
 
-**[X] Neuro-Linguistic Programming's core mechanisms.** Witkowski's (2010) review of 315
-NLP-related publications found only ~18% supportive, with the majority contradicting NLP
-claims. Sturt et al. (2012) systematically reviewed 33 health-outcome studies: 89% lacked
-control groups and most had fewer than 20 participants. Specifically on **preferred
+**[X] Neuro-Linguistic Programming's core mechanisms.** Witkowski (2010) screened 315
+database articles down to 63 ISI-journal papers and **33 empirical tests: 9 supportive
+(18.2% of 33, not of 315), 18 non-supportive, 6 uncertain**. Sturt et al. (2012, *British
+Journal of General Practice* 62(604), e757–e764 — not *BMJ Open*) systematically reviewed
+**10 experimental studies** (5 RCTs with n=22–106, 5 pre-post; 4 of 5 RCTs null). Their
+actual conclusion: the "little evidence" **"reflects limited quantity/quality rather than
+robust evidence of no effect"** — insufficient evidence is not proof of no effect, and the
+X grade for the specific mechanism claims below rests on Sharpley, Heap, and Witkowski.
+Specifically on **preferred
 representational systems** — the "visual/auditory/kinaesthetic buyer" idea — Sharpley (1984)
 reviewed 15 predicate-matching studies and found correlations typically below .30; Heap
 concluded there "never has been any substance" to the conjecture that people have a
@@ -290,31 +417,120 @@ buyer in front of you.
 substantially better long-term retention than restudying the same material. This is why
 every module ends in a scenario-based retrieval check rather than a summary.
 
-**[R] Gollwitzer & Sheeran, implementation-intentions meta-analysis (d ≈ 0.65).** Specifying
-*when, where, and how* an intention will be enacted materially raises follow-through. This
-is why every module ends with a single concrete **Immediate action** rather than a list of
-takeaways.
+**[R] Implementation intentions — real but small.** Gollwitzer & Sheeran (2006, 94 tests)
+reported **d = .65** for specifying *when, where, and how* an intention will be enacted.
+Sheeran et al.'s 2024 update (642 comparisons) puts the bias-corrected effect at
+**d ≈ .15** (uncorrected .36). Quote it as "d = .65 (2006); ≈.15–.36 in the 2024
+bias-corrected update — real but small." A small, reliable follow-through gain still
+justifies ending every module with a single concrete **Immediate action** rather than a
+list of takeaways — but no one should budget .65-sized effects from it.
 
 **[R] Work-sample and behaviorally-anchored assessment** (see §7) is why every module's
 deliverable is an **artifact** — a written plan, a model, a script, a dossier — that can be
 scored against a rubric, rather than a feeling of understanding.
 
-**[R] Bisra, Liu, Nesbit, Salimi &amp; Winne (2018), self-explanation meta-analysis (*g* = 0.55); Barbieri, Miller-Cotto, Clerjuste &amp; Chawla (2023), worked-examples meta-analysis (*g* ≈ 0.48–0.50).**
-Syntheses in *Educational Psychology Review* show that studying worked examples followed by learner-generated causal explanations significantly improves conceptual transfer compared with passive reading or unguided trial-and-error. Each module pairs worked examples and weak/improved contrasts with a scaffolded self-explanation reflection prompt before rubric grading.
+**[R] Bisra, Liu, Nesbit, Salimi &amp; Winne (2018), self-explanation meta-analysis
+(*g* = 0.55) — the anchor for the course's pairing.** Learner-generated causal
+explanations improve learning over passive reading. Barbieri, Miller-Cotto, Clerjuste &amp;
+Chawla (2023) report a worked-examples effect of *g* ≈ 0.48, but that synthesis is
+**mathematics-specific** (I² = 94%), and its cross-study moderator runs the other way:
+pairing worked examples with self-explanation prompts was associated with *smaller*
+effects (β = −.24, a non-causal comparison). The course therefore rests its
+worked-example + self-explanation design on **Bisra (2018) plus theory**, not on Barbieri,
+and treats the Barbieri moderator as a caution against assuming the pairing always helps.
+Each module pairs worked examples and weak/improved contrasts with a scaffolded
+self-explanation reflection prompt before rubric grading.
 
 **[R] Adaptive selling, listening, AI trust, and calibration additions (Modules 11, 12, 14, 15, 33, 39):**
-- **Franke &amp; Park (2006)** &amp; **Itani, Goad &amp; Jaramillo (2019)**: adaptive selling mediates customer orientation's performance effect, supported by active listening (Module 33; talk ratio remains diagnostic only).
+- **Franke &amp; Park (2006)** &amp; **Itani, Goad &amp; Jaramillo (2019)**: adaptive selling behaviour predicts performance on self-, manager-, and objective-rated measures (155 samples, >31,000 salespeople); customer orientation predicts **only self-rated** performance, and the supported structural direction is **adaptive selling → customer orientation** — do not state a mediation claim for customer orientation's effect. Active listening is separately supported (Module 33; talk ratio remains diagnostic only).
 - **Hochstein, Voorhees, Pratt, Rangarajan, Nagel &amp; Mehrotra (2023)** (*International Journal of Research in Marketing*): proactive Customer Success management, customer health tracking, and retention loop (Module 11).
-- **Luo, Tong, Fang &amp; Qu (2019)** (*Marketing Science*): ~79.7% purchase drop upon upfront AI bot disclosure across 6,200+ outbound calls (Module 14).
+- **Luo, Tong, Fang &amp; Qu (2019)** (*Marketing Science* 38(6)): in >6,200 randomized outbound calls at a **single firm in China, with pre-LLM chatbots**, upfront AI disclosure reduced purchase rates **by more than 79.7% in that study**; the undisclosed bot matched proficient human agents (≈4× inexperienced ones). Bounds that must travel with the number: **late disclosure and prior AI experience mitigate the penalty**, and a 2019 single-firm voice/chat setting does not transfer mechanically to 2026 LLM outreach. Teach "disclosure timing and buyer experience change the penalty," not "disclosure = −79.7%" (Module 14).
 - **Dietvorst, Simmons &amp; Massey (2015)** (*JEP: General*): algorithm aversion causes buyers to penalize algorithmic errors more heavily than human errors unless failure modes and override controls are visible (Module 15).
 - **Lawrence, Goodwin, O'Connor &amp; Önkal (2006)** (*International Journal of Forecasting*): calibration feedback and Brier scoring reduce judgmental forecast optimism (Module 39).
 - **Frankfurt (2005)** (*On Bullshit*): epistemic indifference—making persuasive claims without verifying truth value—is distinct from deliberate falsehood and applies directly to unverified AI copy and ROI claims (Module 12).
 
 ---
 
+## 14. Narrative memory: a standardised advantage, not a doubling
+
+**[R] Mar, Li, Nguyen & Ta (2021), *Psychonomic Bulletin & Review* 28(3)** — meta-analysis
+of narrative versus expository text (37 articles, 150 effects, 33,078 participants):
+overall **g = .55** (95% CI [.31, .79]), **memory g = .72**, comprehension g = .48. There is
+**no "factor of two" / 2× recall ratio in the source** — g = .72 implies roughly a 69%
+probability that a narrative reader out-recalls an expository reader, not double the
+recall. Caveats that must travel with the number: evidence of publication bias in the
+memory studies, and content was equated across conditions in only **~28% of effects**, so
+part of the advantage may be content, not form. Transfer from text recall to spoken
+commercial storytelling is an **inference**, and the persuasion question is separate and
+less settled (Zebregs et al. 2015: statistical evidence can outperform narrative for
+belief/attitude change).
+
+**Course consequence:** Modules 07 and 19 teach "medium-to-large standardised advantage
+(g≈.55 overall, .72 for memory) in text-recall studies" — stories aid memory and
+comprehension; they are not proof, and high-stakes decisions still require representative
+data with uncertainty stated.
+Source: <https://pmc.ncbi.nlm.nih.gov/articles/PMC8219577/>
+
+---
+
+## 15. Methodology appraisal: MEDDPICC and mutual action plans
+
+**[V] MEDDPICC effectiveness — three lenses, never one number.** Ebsta/Pavilion (2023,
+3.2M opportunities, 364 companies): fully-completed MEDDPICC associated with a **+311%
+relative** win rate (completing Metrics + Decision Criteria + Paper Process: +206%
+relative). That is a *relative* lift in a correlational vendor dataset — completion and
+timing are confounded (healthy deals get completed), and no denominators are published.
+The adoption gap is the more actionable finding: **61% of companies use MEDDPICC, only 15%
+of opportunities are fully qualified, and 62% of Commit-stage deals have no economic-buyer
+meeting**. Gong (2025, 1M+ opportunities): a confirmed economic-buyer meeting by stage 3
+associates with **51% vs 13%** win rates. Teach the three readings explicitly: **relative
+lift ≠ percentage points ≠ causation**, and watch for "8 lies in 8 fields" — checkbox
+theatre that completes the framework without evidencing the deal. Fit thresholds (F/V
+judgement, not measurement): MEDDPICC is overkill below ~$25K with a single decision-maker;
+it fits above ~$75K with 5+ stakeholders and 3+ month cycles.
+
+**[V] Mutual action plans (MAPs).** Revspire benchmark (Oct 2025–Sep 2026, ~40 B2B
+companies; self-selection acknowledged by the source): MAP deals win **35% vs 28%** and
+close **20–35 days faster**, but buyers own only **20% of milestones**, and security/legal
+review is the most delayed step (**34%** of plans). Course consequence (Modules 23, 38):
+set a buyer-owned milestone quota and start security review in week 1–2 with a named buyer
+owner — that fixes the single largest slippage point.
+Sources: <https://www.coffee.ai/articles/meddpicc-success-rate-benchmarks/>,
+<https://www.revspire.io/research/mutual-action-plan-benchmark>
+
+---
+
+## 16. AI-era outreach: hybrid beats automated, denominators decide
+
+**[V] Hunter, *State of Email Outreach 2026* (31M emails sent by Hunter users in 2025,
+plus a decision-maker survey).** Average sequence reply rate **4.5%** per recipient (sales
+outreach **3.0%**); **hand-edited emails 5.2% vs fully automated 4.4%**; two personalisation
+attributes lift replies **3.6% → 5.6%**; small segments of **21–50 recipients reply at
+6.2% vs 2.4% for 500+**. In the survey, **69%** of decision-makers say they are bothered
+when AI wrote the email (complaints: too sales-focused 65%, irrelevance 61%, generic 48%) —
+yet most could not reliably detect AI-written email (<4/9 correct), so buyers reject
+genericness, not AI as such.
+
+**Denominator literacy (V):** Belkins reports **0.45% replies per email sent**, Instantly
+**3.43% including follow-ups**, Hunter **4.5% per sequence recipient** — a 10× spread that
+is mostly denominators, not performance. No reply-rate claim is quotable in this course
+without its denominator.
+
+**Course consequence:** the hybrid doctrine for Modules 05 and 07 — AI drafts and targets,
+a human edits, segments stay small, and every send still has to pass the §11 legal gates
+(consent first; Article 50 disclosure where AI interacts). AI voice outreach carries the
+same disclosure logic plus consent regimes (US TCPA treats AI voices under consent rules);
+Luo et al. (2019, §13) remains the peer-reviewed anchor for disclosure effects.
+Source: <https://hunter.io/the-state-of-cold-email>
+
+---
+
 ## Maintenance
 
 When a module states a number, that number belongs here with its class letter, its source,
-and the condition under which it stops being true. If a finding cannot be given a boundary
+and the condition under which it stops being true. Every retained pre-AI statistic carries
+its year and sample size where known (e.g. Gartner 17%/5% = 2019, n=750; Gong discovery
+data = 2019–20) — a number without a vintage reads as current fact, which for pre-2023
+buyer research it no longer is. If a finding cannot be given a boundary
 condition, it is probably folklore and should be removed from the module rather than
 softened.

@@ -1,7 +1,7 @@
 # Research standard
 
 Every claim in this course carries an evidence class. The classes are defined once, here,
-and used consistently in all forty-three modules:
+and used consistently in all forty-four modules (178 assessment questions):
 
 | Class | Meaning | Permitted use | Failure mode when misused |
 |-------|---------|---------------|---------------------------|
@@ -37,7 +37,7 @@ their most confident decade:
 
 1. Prefer meta-analyses to single striking studies.
 2. Expect field effects to be smaller than lab effects, often substantially.
-3. Distrust any effect quoted as a clean ratio — "losses hurt twice as much", "it takes eight touches", "93% of communication is non-verbal". Constants of that shape are almost always artifacts.
+3. Distrust any effect quoted as a clean ratio — "losses hurt twice as much", "it takes eight touches", "93% of communication is non-verbal". Constants of that shape are almost always artifacts. (Loss aversion illustrates the rule: Brown et al. 2024 average λ=1.955 [1.82, 2.10], ≈1.73 bias-adjusted, ≈1.31 in Walasek et al.'s raw-data refit — a context-dependent coefficient, not a 2:1 constant.)
 4. Ask whether the finding has been tested with real stakes and real money.
 5. Where a number comes from a vendor dataset, say so in the same sentence.
 6. Never let a class **V** correlation become a compensated KPI.
@@ -67,11 +67,11 @@ their most confident decade:
 ### Decisions, narrative and learning
 
 - Tversky & Kahneman, framing of decisions: https://pubmed.ncbi.nlm.nih.gov/7455683/
-- Loss aversion meta-analysis (2024): https://www.aeaweb.org/articles?id=10.1257%2Fjel.20221698
+- Loss aversion — Brown, Imai, Vieider & Camerer (*JEL* 2024, 607 estimates): mean λ=1.955 [1.82, 2.10], bias-adjusted ≈1.73–1.74, ruling out both 1 and 2.25; Walasek et al. (2024) raw-data refit λ=1.31 [1.10, 1.53]. Direction robust, ratio context-dependent; never use 2:1 as a business-case multiplier: https://www.aeaweb.org/articles?id=10.1257%2Fjel.20221698
 - Samuelson & Zeckhauser, status quo bias: https://doi.org/10.1007/BF00055564
 - Roediger & Karpicke, test-enhanced learning: https://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.2006.01693.x/
-- Gollwitzer & Sheeran, implementation intentions meta-analysis: https://www.socmot.uni-konstanz.de/publications/implementation-intentions-and-goal-achievement-meta-analysis-effects-and-processes
-- Narrative versus expository memory meta-analysis (2021) — cited in Modules 07 and 19 for the roughly two-fold recall advantage. Note it is a reading-comprehension literature; transfer to commercial retelling is an inference: https://pmc.ncbi.nlm.nih.gov/articles/PMC8219577/
+- Implementation intentions — Gollwitzer & Sheeran (2006, 94 tests) d=.65; Sheeran et al. (2024, 642 comparisons) bias-corrected d≈.15 (uncorrected .36). Quote as "d=.65 (2006); ≈.15–.36 in the 2024 bias-corrected update — real but small": https://www.socmot.uni-konstanz.de/publications/implementation-intentions-and-goal-achievement-meta-analysis-effects-and-processes
+- Narrative versus expository memory meta-analysis — Mar et al. (2021), *Psychonomic Bulletin & Review* 28(3): 37 articles, 150 effects, 33,078 participants; overall g=.55 [.31, .79], memory g=.72, comprehension g=.48. No 2× recall ratio exists in the source (g=.72 ≈ 69% probability a narrative reader out-recalls an expository reader); publication-bias evidence in memory studies; content equated in only ~28% of effects. Cited in Modules 07 and 19 as a medium-to-large standardised advantage in text-recall studies; transfer to spoken commercial storytelling is an inference: https://pmc.ncbi.nlm.nih.gov/articles/PMC8219577/
 - Zebregs et al., statistical versus narrative evidence meta-analysis — the persuasion question, which is separate from and less settled than the memory question: https://pubmed.ncbi.nlm.nih.gov/24836931/
 - Johnson & Goldstein, defaults and organ donation (*Science*, 2003) — the standard field demonstration of default effects, cited in Module 21: https://www.science.org/doi/10.1126/science.1091721
 - Regan, reciprocity and liking (1971) — the classic laboratory demonstration cited in Module 02; the commercial generalisation is a framework claim rather than a measured effect.
@@ -95,34 +95,51 @@ their most confident decade:
 - NIST Generative AI Risk Management Profile: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
 - EU Artificial Intelligence Act: https://eur-lex.europa.eu/legal-content/EN-PT/TXT/?from=EN&uri=CELEX%3A32024R1689
 - Freemium conversion model (2025): https://ideas.repec.org/a/spr/infsem/v23y2025i2d10.1007_s10257-024-00690-2.html
-- NLP systematic review: https://pmc.ncbi.nlm.nih.gov/articles/PMC3481516/
+- NLP systematic reviews — Witkowski (2010): 315 database articles → 63 ISI-journal → 33 empirical tests, 9 supportive (18.2% of 33), 18 non-supportive, 6 uncertain; Sturt et al. (2012), *British Journal of General Practice* 62(604) e757–e764 (not *BMJ Open*): 10 experimental studies (5 RCTs n=22–106, 5 pre-post, 4/5 RCTs null), concluding the little evidence "reflects limited quantity/quality rather than robust evidence of no effect": https://pmc.ncbi.nlm.nih.gov/articles/PMC3481516/
 - Grossman, challenges to Polyvagal Theory: https://pubmed.ncbi.nlm.nih.gov/37230290/
-- Transactional Analysis systematic review: https://revistas.uned.es/index.php/rdp/user/setLocale/en_US?source=%2Findex.php%2Frdp%2Farticle%2Fview%2F41502
+- Transactional Analysis systematic review: https://revistas.uned.es/index.php/rdp/article/view/41502
 - Evolutionary psychology and modularity review: https://pmc.ncbi.nlm.nih.gov/articles/PMC8902029/
 - Passmore & Rowson, critical review of NLP research: https://centaur.reading.ac.uk/91275/3/Passmore%20&%20Rowson%20-%20FINAL9Nov18.pdf
 - Sharpley, predicate matching and the preferred representational system: https://www.researchgate.net/publication/232580413_Predicate_matching_in_NLP_A_review_of_research_on_the_preferred_representational_system
 
 ### Selection, influence and decision evidence
 
-- Schmidt, Oh & Shaffer, 100 years of selection-methods research (2016 update): https://home.ubalt.edu/tmitch/645/session%204/Schmidt%20&%20Oh%20validity%20and%20util%20100%20yrs%20of%20research%20Wk%20PPR%202016.pdf
-- Ladeira et al., meta-analysis of product-scarcity effects (2023): https://onlinelibrary.wiley.com/doi/full/10.1002/mar.21816
-- First offers and anchoring — conceptual, meta-analytic and experimental synthesis (2025): https://www.sciencedirect.com/science/article/pii/S0749597825000603
+- Schmidt & Hunter (1998), *Psychological Bulletin* — source of the .65/.63/.63 combinations (GMA+integrity, GMA+work sample, GMA+structured interview); Schmidt, Oh & Shaffer (2016 update, working paper — grade R with caveat): GMA+integrity .78, GMA+structured interview .76, GMA alone .65, work-sample standalone validity fell .54→.33: https://home.ubalt.edu/tmitch/645/session%204/Schmidt%20&%20Oh%20validity%20and%20util%20100%20yrs%20of%20research%20Wk%20PPR%202016.pdf
+- Ladeira et al., meta-analysis of product-scarcity effects (2023): pooled r=0.2776 [0.2243, 0.3209]; demand-based scarcity 0.55 vs supply-based 0.19; outcomes are consumer purchase decisions/intentions, so B2B application is an extrapolation: https://onlinelibrary.wiley.com/doi/full/10.1002/mar.21816
+- Bond (2005), Asch conformity meta-analysis (125 studies): g≈0.89 (label g, not d); Franzen & Mäder (2023, N=210): conformity errors 33% unincentivized → 25% incentivized — stakes reduce conformity
+- Petrowsky et al. (2025), *OBHDP* 191:104448 — pre-registered first-offer meta-analysis (90 studies, N=16,334; grade R): first-mover g=0.42, first-offer↔value r=0.62, ambitious vs moderate g=1.14, impasse g=−0.42, subjective value g=−0.40, I² 84–97%. The course's anchoring anchor; teach the three-outcome frame (value / impasse / subjective value): https://doi.org/10.1016/j.obhdp.2025.104448
+- Orr & Guthrie (2005/2006) — retained as secondary: r=.497 (≈.50, large by Cohen's .10/.30/.50 benchmarks) from 19 small single-issue simulations; field effects shrink with counterpart information
 - Beyond the first offer: negotiation openings and economic/subjective outcomes (2023): https://link.springer.com/article/10.1007/s10726-023-09813-5
-- Gartner, sense-making and information overload in B2B buying: https://www.gartner.com/en/sales/trends/challenger-make-sense-of-sense-making
+- Gartner sense-making figures, separated and dated (2019, n=1,174): 55% "overwhelming amount of trustworthy information"; 44% "trustworthy but contradictory" — two items, not one. Gartner 17%/5% supplier-time split: 2019, n=750. Both pre-AI; see the 2025–2026 replacements below: https://www.gartner.com/en/sales/trends/challenger-make-sense-of-sense-making
+
+### AI-era buying and outreach evidence (2025–2026 additions)
+
+Vendor/analyst data is grade V and forecasts grade F; only Petrowsky (2025), Mar (2021), Brown (2024), and Sheeran (2024) among the new material carry R, and the EU AI Act block carries L.
+
+- Forrester, *State of Business Buying 2026* (V; ~18,000 buyers): typical purchase 13 internal + 9 external stakeholders; procurement a decision-maker from the start in 53% of cycles; genAI-involved deals ~14 vs 7 people. Replaces the undated Gartner "6–10": https://www.forrester.com/press-newsroom/forrester-2026-the-state-of-business-buying/
+- 6sense 2025 Buyer Experience Report (V; nearly 4,000 buyers): 94% used LLMs; 94% ranked vendors pre-contact; Day-One winner 95%; favourite won ~77–80%; 5.1 vendors evaluated; first contact at 61% of journey; cycle 10.1 months: https://6sense.com/science-of-b2b/buyer-experience-report-2025
+- Gartner validator survey, May 2026 (V; n=645): 67% prefer rep-free, 70% digital self-service, 69% validate AI insights with reps; 7 sources; 45% used GenAI; misleading info GenAI 51% vs rep 49%; humans +39pp "understands my needs", +32pp trust: https://www.gartner.com/en/newsroom/press-releases/2026-05-20-gartner-survey-finds-sixty-nine-percent-of-b-two-b-buyers-turn-to-sales-reps-to-validate-ai-generated-insights
+- G2, *The Answer Economy* (V; March 2026, n=1,076 B2B software buyers): 51% start research with an AI chatbot more often than Google; 69% were led by a chatbot to a different vendor: https://images.g2crowd.com/uploads/attachment/file/1966486/Answer-Economy-Report-Q1-FY27.pdf
+- Hunter, *State of Email Outreach 2026* (V; 31M emails): sequence replies 4.5%, sales 3.0%; hand-edited 5.2% vs automated 4.4%; two personalisation attributes 3.6%→5.6%; segments 21–50 recipients 6.2% vs 500+ 2.4%; 69% bothered by AI email. Benchmarks by denominator: Belkins 0.45%/sent, Instantly 3.43% incl. follow-ups, Hunter 4.5%/recipient: https://hunter.io/the-state-of-cold-email
+- MEDDPICC appraisal (V): Ebsta/Pavilion 2023 (3.2M opportunities) fully-completed MEDDPICC +311% *relative* win rate (correlational); 61% adoption, 15% fully qualified, 62% of Commit deals without an economic-buyer meeting; Gong 2025 economic-buyer meeting by stage 3 → 51% vs 13%. Relative lift ≠ percentage points ≠ causation: https://www.coffee.ai/articles/meddpicc-success-rate-benchmarks/
+- Mutual action plans (V): Revspire benchmark — MAP deals 35% vs 28% win, 20–35 days faster; buyers own only 20% of milestones; security/legal most delayed (34%): https://www.revspire.io/research/mutual-action-plan-benchmark
+- Dixon & McKenna, *The JOLT Effect* (2022) (V for percentages; R only for the omission-bias mechanism): 56% of no-decision losses in one vendor corpus (2.5M+ Tethr conversations); FOMO amplification backfires ~87% with indecisive buyers (V); RAIN Group 2025: 48% of sellers name indecision the top closing obstacle (V)
+- EU AI Act Article 50 + Article 4 (L): first-interaction AI disclosure including B2B, content marking (transition to 2 Dec 2026), emotion/biometric disclosure, deepfake labelling, fines €15M/3%, workplace emotion recognition prohibited, Art. 4 literacy from 2 Feb 2025, application 2 Aug 2026. Regulation (EU) 2024/1689 Art. 50: https://artificialintelligenceact.eu/article/50/ · Commission timeline: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai · Denmark: Markedsføringsloven §10 prior consent — disclosure is not permission
 
 ### Commercial benchmarks (class V — vendor datasets)
 
 Cited in modules only with their population and limitations stated:
 
-- Baymard Institute, cart-abandonment meta-analysis and checkout usability research: https://baymard.com/lists/cart-abandonment-rate
-- Benchmarkit, SaaS performance metrics: https://www.benchmarkit.ai/2025benchmarks
-- Conversation-intelligence talk-ratio and discovery-question observations: https://www.gong.io/blog/talk-to-listen-conversion-ratio
+- Baymard Institute, cart-abandonment meta-analysis and checkout usability research (current vintage Oct 2026; Baymard sells checkout research): abandonment 70.22%; just browsing/not ready 42% (largest category, excluded from fixable ranking); extra costs 40%, slow delivery 20%, trust ~19%, long/complicated 17%; 23.48 vs 12–14 form elements; 35.26% potential gain: https://baymard.com/lists/cart-abandonment-rate
+- Benchmarkit, SaaS performance metrics (Aleph × Benchmarkit CY2025, n≈198–342): CAC payback ~16 months, magic number 1.37 (2024: 0.94), blended CAC $1.30 per $1 of *net new* ARR (new-customer $1.63), NRR median 102%, top quartile ≈108%: https://www.benchmarkit.ai/2025benchmarks
+- Gong Labs conversation-intelligence observations (519,291 discovery calls, 2019–20 vintage): 46/54 talk ratio, 11–14 questions, C-suite exception 4–8 questions (optimum ~4), 3–4 problems: https://www.gong.io/blog/talk-to-listen-conversion-ratio
 
 ### Learning transfer, AI trust, and commercial ethics (2026 additions)
 
-- Bisra et al., Inducing Self-Explanation: A Meta-Analysis (*Educational Psychology Review*, 2018): https://doi.org/10.1007/s10648-018-9434-x
-- Barbieri et al., A Meta-analysis of the Worked Examples Effect (*Educational Psychology Review*, 2023): https://doi.org/10.1007/s10648-023-09745-1
-- Luo et al., Machines vs. Humans: AI Chatbot Disclosure on Customer Purchases (*Marketing Science*, 2019): https://pubsonline.informs.org/doi/10.1287/mksc.2019.1192
+- Bisra et al., Inducing Self-Explanation: A Meta-Analysis (*Educational Psychology Review*, 2018), g=.55 — the anchor for the course's worked-example + self-explanation pairing: https://doi.org/10.1007/s10648-018-9434-x
+- Barbieri et al., A Meta-analysis of the Worked Examples Effect (*Educational Psychology Review*, 2023), g≈.48 — mathematics-specific (I²=94%); its worked-example × self-explanation moderator (β=−.24, non-causal) points the other way, so the pairing claim rests on Bisra + theory: https://doi.org/10.1007/s10648-023-09745-1
+- Luo et al., Machines vs. Humans: AI Chatbot Disclosure on Customer Purchases (*Marketing Science*, 2019): upfront disclosure cut purchases by more than 79.7% *in that study* (>6,200 randomized outbound calls, single firm, China, pre-LLM chatbots); late disclosure and prior AI experience mitigate: https://pubsonline.informs.org/doi/10.1287/mksc.2019.1192
+- Franke & Park (2006) reading note: adaptive selling predicts self-, manager-, and objective-rated performance; customer orientation predicts only self-rated performance; supported direction ASB → CO. The course does not state a mediation claim for customer orientation's effect
 - Dietvorst, Simmons &amp; Massey, Algorithm Aversion (*Journal of Experimental Psychology: General*, 2015): https://psycnet.apa.org/doi/10.1037/xge0000033
 - Peppard, Ward &amp; Daniel, Managing the Realization of Business Benefits from IT Investments (*MIS Quarterly Executive*, 2007): https://aisel.aisnet.org/misqe/vol6/iss1/3/
 - Hochstein et al., Customer success management, customer health, and retention in B2B industries (*International Journal of Research in Marketing*, 2023): https://doi.org/10.1016/j.ijresmar.2023.09.002
@@ -134,6 +151,9 @@ Every substantial factual revision should record its source in `research-data.js
 because requirements differ by jurisdiction and change over time.
 
 When a module states a number, that number belongs in `EVIDENCE.md` with its class letter,
-its source, and the condition under which it stops being true. If a finding cannot be given
-a boundary condition, it is probably folklore and should be removed from the module rather
-than softened.
+its source, and the condition under which it stops being true. Retained pre-AI statistics
+are date-stamped with year and sample size wherever they appear (Gartner 17%/5% = 2019,
+n=750; Gartner 55%/44% = 2019, n=1,174; Gong discovery data = 2019–20; Baymard reason
+shares = Oct 2026 vintage; Rackham/SPIN = 1980s proprietary Huthwaite data, F/V). If a
+finding cannot be given a boundary condition, it is probably folklore and should be
+removed from the module rather than softened.
