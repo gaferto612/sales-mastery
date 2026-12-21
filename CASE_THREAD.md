@@ -116,7 +116,12 @@ Weeks are counted from first contact. This is the spine every module box refers 
 | **Month 14** | **Priya leaves.** Successor inherits a cost line with no context | 11, 27 |
 | **Month 15** | Successor asks a chatbot whether the incumbent is worth renewing. Cadence's citable record (dated mechanism page, IG documentation, published pricing) holds; Alex's hybrid outreach offers a line-by-line validation meeting, including where year one fell short | 14A, 11, 05A |
 | **Month 18** | Renewal and expansion to all 18 sites | 11, 37 |
+| **Month 20** | Danish pilot (Module 43) succeeds at a municipal care provider; the municipality folds workforce scheduling into a framework tender above the DKK 1,611,360 threshold. Cadence classifies (Part II), scores the bid/no-bid card, and bids one lot with a Danish support subcontractor — the relationship-led Brayford playbook is explicitly set aside under §2 equal treatment | 44 |
 | **Danish pilot, Month 4** (parallel scenario, Module 43) | Cadence pilots selling to Danish private care operators. Alex Rowe leads. UK outreach habits are unlawful here: cold email/InMail = electronic post requiring prior consent (Markedsføringsloven §10(1)). Pilot opens via public content, association briefing, permission-first referrals and §10(4)/(6)-compliant calls. First Danish meeting maps finance approver + data-protection reviewer immediately (decision lines "not always obvious"); audit-export limitation disclosed unprompted; generic green claim deleted before sending (§13/blacklist). Brayford facts unchanged. | 43 |
+
+### Module 44 addition — Danish municipal framework pursuit
+
+Cadence's Danish municipal framework pursuit: one-lot bid, Danish implementation/support partner as declared subcontractor, pilot results cited as reference with limits; reporting weakness disclosed in the bid document (quality response), not in conversation; price tested against 2027 labour-clause costs. No outcome recorded yet (bid pending at module's close).
 
 ### Module 13A addition — the CRM record vs belief (Weeks 12–20)
 
