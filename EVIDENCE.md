@@ -525,6 +525,20 @@ Source: <https://hunter.io/the-state-of-cold-email>
 
 ---
 
+## 19. Social, video and sales rooms: relevance density, measured presence
+
+**Grade V (vendor/analyst data) throughout, except the Danish law (L).** PhantomBuster, *State of Sales on LinkedIn for 2026* (December 2025): top performers (≥5 meetings/month) send fewer than 25 connection requests per week with manual relevance checks, against 100+ for average performers; daily extensive AI users were 3.5× more likely to book >5 qualified meetings/month (correlational); 56% of teams lack CRM integration, 10% fully integrated. LinkedIn/Ipsos, *The Trust Advantage* (875 sellers, seven markets; ~900 buyers): top performers track 18% more buying signals; 86% of buyers say expertise drives trust but only 45% find sellers trustworthy; 88% value seller engagement most mid-journey. This converges with §16's Hunter segment economics (21–50 recipients at 6.2% vs 2.4% at 500+): relevance density beats volume in every channel measured.
+
+**Video (V).** Vidyard, *Future of Revenue* (April 2025; n>650 senior US/CA professionals, ±3.8%): 93% of video-using GTM leaders report positive results; among revenue-KPI measurers, 47% hit targets more easily, 44% improved funnel conversion, 35% higher win rates, 27% shorter cycles — while 22% measure video not at all and 35% track usage, not revenue. Self-reported and self-selected: association, not causation. Course rule: measure replies, meetings and wins with denominators; views are diagnostics.
+
+**Digital sales rooms (V).** SalesHood (50,000 rooms, ~$1B influenced pipeline): high-performing rooms average 16 repeat buyer visits; 7+ buyer contacts → ~7× single-threaded engagement (69% of deals have ≤3 contacts); content engagement pricing/commercial 72%, implementation 65%, business case 50%, product 36%, case studies 10%; personalised video ≈3× platform-average engagement (vendor composite). Revspire (~40 companies, Oct 2025–Sep 2026): active-room deals win 35% vs 28%. Flowla (30,000+ rooms): ~48% of rooms never engaged. All self-selected platform/customer data — engagement thresholds are forecast signals that trigger conversations, not proof rooms cause wins.
+
+**Danish social law (L).** *Markedsføringsloven* §10(1) requires prior consent for electronic post for direct marketing (§10(2): narrow own-similar-products exception for existing customers). The Forbrugerombudsmanden's updated spam guidance (December 2026) reads the prohibition to cover social-media messages, tags and notifications, protecting companies and public authorities as well as consumers; asking for consent is itself marketing; consent must be documented. The social-media applications are the regulator's interpretation and are labelled as such. Module 05A applies §10 to social channels; Module 43 treats it in depth.
+
+**Refused as evidence:** denominator-free vendor multiples ("200–300% more replies" from video; rooms "30% bigger, 36% faster") — no sample, denominator or control. Marketing-grade; quoted in Module 05A only as examples of what not to cite.
+
+---
+
 ## Maintenance
 
 When a module states a number, that number belongs here with its class letter, its source,

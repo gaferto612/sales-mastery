@@ -114,10 +114,14 @@ Weeks are counted from first contact. This is the spine every module box refers 
 | **31** | Go-live at Brayford Ridge | 11 |
 | **Month 6** | First value confirmed. Expansion decision | 11, 17 |
 | **Month 14** | **Priya leaves.** Successor inherits a cost line with no context | 11, 27 |
-| **Month 15** | Successor asks a chatbot whether the incumbent is worth renewing. Cadence's citable record (dated mechanism page, IG documentation, published pricing) holds; Alex's hybrid outreach offers a line-by-line validation meeting, including where year one fell short | 14A, 11 |
+| **Month 15** | Successor asks a chatbot whether the incumbent is worth renewing. Cadence's citable record (dated mechanism page, IG documentation, published pricing) holds; Alex's hybrid outreach offers a line-by-line validation meeting, including where year one fell short | 14A, 11, 05A |
 | **Month 18** | Renewal and expansion to all 18 sites | 11, 37 |
 
 ---
+
+### Module 05A addition — Month 15 sales room
+
+**Month 15 (05A):** Alex multi-threads the renewal through a digital sales room rather than asking Tom for a group call Tom cannot assemble. Room: Learn = 06:40-mechanism video in Brayford's numbers (£2.4m, ~26 shifts/week, 1.8×); Align = ninety-second video to Priya's successor ("what your predecessor verified line by line, including where year one fell short"), business case rebuilt with year-one actuals, mutual action plan with buyer-owned milestones; Decide = renewal pricing with the £510k expansion priced separately, Marlow implementation note, Dev Osei's governance documentation, honest Stafford reporting comparison (Cadence audit export still ~2 hrs/month manual reconciliation). Sam Whitfield records a one-minute pilot-site clip. Pre-set thresholds: successor opens business case twice (week 1); Tom views reporting comparison 3× and forwards the room (two new contacts); Elaine's side opens pricing day 9 and returns day 11 → validation call, not a stage change; six quiet days → check-in video learns the successor awaits a capital-committee date. Forecast moves on recorded buyer behaviour.
 
 ## 5. The numbers
 
