@@ -1,4 +1,4 @@
-# The Brayford Thread — one deal, forty-three modules
+# The Brayford Thread — one deal, forty-four modules
 
 This is the continuity reference for the case thread that runs through every module. Each
 module contains an **"Applied to the Brayford deal"** box showing how that module's specific
@@ -101,7 +101,8 @@ Weeks are counted from first contact. This is the spine every module box refers 
 | **4** | **Discovery.** The 06:40 mechanism is found by asking about variation, not about pain | 33, 01 |
 | **5** | Written discovery dossier sent; Priya corrects two figures | 33, 29 |
 | **6** | **Prescriptive demo** — 3 segments, 9 screens, weakness disclosed. Sam Whitfield redirects it | 25 |
-| **9** | Tom writes requirements. Reporting weighted 25%, which favours Stafford. Graham Hale privately objects | 06, 23 |
+| **8** | Tom asks a chatbot to compare vendors before writing requirements. Stafford ranks first on published reporting documentation; Cadence ranks third, described as "AI-powered scheduling" and credited with a real-time audit export it does not have | 14A, 32 |
+| **9** | Tom writes requirements. Reporting weighted 25%, which favours Stafford. Graham Hale privately objects. Alex walks the chatbot output with Tom and Priya, correcting the audit claim against Cadence first, and leaves the validation pack (06:40 mechanism, API prerequisite, pricing structure, comparables with limits) | 06, 23, 14A |
 | **12** | Business case built *with* Priya using Brayford's own numbers | 34, 19 |
 | **14–20** | **The stall.** Agreement, no movement. Six weeks. Nothing is wrong with the case | **09**, 21, 27 |
 | **16** | Alex asks Tom the question he has been avoiding. Tom admits he has no route to Elaine | 27, 23 |
@@ -113,6 +114,7 @@ Weeks are counted from first contact. This is the spine every module box refers 
 | **31** | Go-live at Brayford Ridge | 11 |
 | **Month 6** | First value confirmed. Expansion decision | 11, 17 |
 | **Month 14** | **Priya leaves.** Successor inherits a cost line with no context | 11, 27 |
+| **Month 15** | Successor asks a chatbot whether the incumbent is worth renewing. Cadence's citable record (dated mechanism page, IG documentation, published pricing) holds; Alex's hybrid outreach offers a line-by-line validation meeting, including where year one fell short | 14A, 11 |
 | **Month 18** | Renewal and expansion to all 18 sites | 11, 37 |
 
 ---
@@ -186,5 +188,5 @@ and modules must not pretend otherwise:
 ## 8. Maintenance
 
 If a module box adds a stakeholder, a date, or a number, record it here in the same edit.
-Continuity across forty-three modules is only achievable if this file is the single source of
+Continuity across forty-four modules is only achievable if this file is the single source of
 truth — a contradiction between two modules is a defect, not a variation.

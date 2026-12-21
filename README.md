@@ -2,7 +2,7 @@
 
 A practical, opinionated curriculum on selling — online, offline, B2B, psychology, copywriting, negotiation, retention, and the ethics of the craft.
 
-**43 modules · 6 competency levels · 5 role-based paths · 20 drills · 4 capstones · 17 case studies &amp; realistic scenarios · 172 applied assessment questions · 196,000+ words**
+**44 modules · 6 competency levels · 5 role-based paths · 20 drills · 4 capstones · 17 case studies &amp; realistic scenarios · 178 applied assessment questions · 214,000+ words**
 
 ---
 
@@ -77,7 +77,7 @@ learning objectives, three substantive sections carrying the material, a worked 
 weak-versus-improved execution comparison, a scored practice brief with a completed
 exemplar, an applied knowledge check, and a single immediate action.
 
-Three elements run through all forty-three modules and hold the course together:
+Three elements run through all forty-four modules and hold the course together:
 
 - **One continuous deal.** Every module carries an *Applied to the Brayford deal* box that
   takes the module's framework and applies it to the same running B2B opportunity —

@@ -93,7 +93,7 @@
 
       <div class="callout warning">
         <div class="callout-label">Validate against revenue, not against intuition</div>
-        <p>Every PQL definition must be tested the same way: take the last two quarters of converted accounts, and check what proportion of them would have fired your proposed definition, and how many accounts that fired it did <em>not</em> convert. A definition that catches 80% of converters with a 20% false-positive rate is useful. One that fires on 40% of all signups is a mailing list. Most teams never run this check, which is why so many PQL definitions are elaborate and useless.</p>
+        <p>Every PQL definition must be tested the same way: take the last two quarters of converted accounts, and check what proportion of them would have fired your proposed definition, and how many accounts that fired it did <em>not</em> convert. A definition that catches 80% of converters with a 20% false-positive rate is useful. One that fires on 40% of all signups is a mailing list. Most teams never run this check, which is why so many PQL definitions are elaborate and useless. <em>The 80%, 20%, and 40% figures in this paragraph are <strong>illustrative worked-example numbers</strong> (class F) showing how to read a precision/recall check — they are not researched thresholds, and your useful cut-off comes from your own conversion data and sales capacity.</em></p>
       </div>
     </section>
 
@@ -144,6 +144,7 @@
       <h2>6. Worked example: rebuilding a PQL definition</h2>
       <div class="case-tags" style="margin-bottom: 12px;"><span class="case-tag nature">Composite Case Study</span></div>
       <p><strong>Scenario:</strong> A collaboration tool with 4,000 monthly signups routes any account with 5+ logins in a week to sales. The team works 600 "PQLs" a month and converts 1.8%. A new definition is validated against two quarters of actual conversions.</p>
+      <p><em>All thresholds, volumes, conversion rates, and revenue figures in this worked example — including "login_count ≥ 5 in 7 days", "within 14 days", "company size ≥ 50", the 600→112 volume change, and the 1.8%→19.4% conversion change — are <strong>illustrative worked-example figures</strong> (class F) from a composite case. They demonstrate the validation method; they are not benchmarks for any real product.</em></p>
 
       <h3>Table 4: Old definition versus rebuilt definition</h3>
       <div class="table-wrapper">
@@ -292,7 +293,24 @@
       <p class="practise-it"><strong>Practise it:</strong> Case <a href="case-studies.html#case-16">16 · Bottom-Up Consolidation</a>.</p>
     </section>
 
-  <section id="further-reading">
+  <div class="evidence-grades">
+<h3>Evidence grades in this module</h3>
+<p>Grades follow EVIDENCE.md: <strong>R</strong> peer-reviewed research, <strong>L</strong> law, regulator guidance or official standard, <strong>V</strong> vendor/practitioner dataset, <strong>F</strong> practitioner framework, <strong>X</strong> claim that failed replication or lacks support. Worked-example and composite-case numbers are illustrative unless a row grades them otherwise.</p>
+<div class="table-wrapper">
+<table>
+<thead><tr><th>Claim</th><th>Grade</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>PQL = value signal AND constraint signal AND account fit</td><td>(class F)</td><td>Module framework</td></tr>
+<tr><td>Precision/recall validation against converted accounts</td><td>(class F)</td><td>Measurement method; cut-offs from your own data</td></tr>
+<tr><td>80% recall / 20% false-positive / 40% of signups illustration</td><td>(class F)</td><td>Illustrative worked-example numbers</td></tr>
+<tr><td>Worked example: 600→112 routed, 1.8%→19.4% conversion, £71k→£188k</td><td>(class F)</td><td>Composite case — illustrative</td></tr>
+<tr><td>Jobs-to-be-done framing for PQL design</td><td>(class F)</td><td>Christensen et al. (2016), Harvard Business Review</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<section id="further-reading">
     <h2>Further reading</h2>
     <ul>
       <li>Wuebben, J. (2017). Future Marketing. Authority Publishing. — Product-led go-to-market considerations.</li>

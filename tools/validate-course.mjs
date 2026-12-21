@@ -50,22 +50,23 @@ assert(levels.length === stats.levels, `Level source has ${levels.length}; stats
 assert(Object.keys(paths).filter(key => !['all', 'advanced'].includes(key)).length === stats.rolePaths, `Role-path source does not match stats ()`);
 assert(capstones.length === stats.capstones, `Capstone source has ${capstones.length}; stats says ${stats.capstones}`);
 assert(new Set(modules.map(module => module.id)).size === stats.modules, 'Module IDs are not unique');
-assert(modules.every((module, index) => Number(module.id) === index), 'Module IDs must be contiguous from 0');
+const moduleKey = id => parseInt(id, 10) + (String(id).endsWith('a') ? 0.5 : 0);
+assert(modules[0]?.id === '00' && modules.every((module, index) => index === 0 || moduleKey(module.id) > moduleKey(modules[index - 1].id)), 'Module IDs must start at 00 and be strictly increasing');
 assert(Object.keys(research).length === stats.modules, `Expected ${stats.modules} research notes, found ${Object.keys(research).length}`);
 
 const levelIds = levels.flatMap(level => level.modules);
 assert(levelIds.length === stats.modules, `Levels contain ${levelIds.length} placements, expected ${stats.modules}`);
 assert(new Set(levelIds).size === stats.modules, 'A module appears in multiple levels');
 
-for (const module of modules) {
+for (const [moduleIndex, module] of modules.entries()) {
   const file = moduleFile(module.id);
   assert(fs.existsSync(file), `Missing ${file}`);
   assert(levelIds.includes(module.id), `Module ${module.id} is absent from levels`);
   assert(research[module.id], `Missing research note for module ${module.id}`);
   const questions = assessments[module.id];
   assert(
-    Array.isArray(questions) && questions.length >= 3 && questions.length <= 5,
-    `Module ${module.id} is missing required assessment questions (expected 3-5)`
+    Array.isArray(questions) && questions.length >= 3 && questions.length <= 6,
+    `Module ${module.id} is missing required assessment questions (expected 3-6)`
   );
   for (const [index, question] of (questions ?? []).entries()) {
     const where = `Module ${module.id} question ${index + 1}`;
@@ -80,8 +81,8 @@ for (const module of modules) {
   assert(module.check?.[1]?.length === 3, `Module ${module.id} checkpoint is malformed`);
   if (!fs.existsSync(file)) continue;
   const html = fs.readFileSync(file, 'utf8');
-  const titleNumber = html.match(/<title>Module\s+(\d+)/)?.[1];
-  assert(titleNumber == null || Number(titleNumber) === Number(module.id), file + ' title says Module ' + titleNumber);
+  const titleNumber = html.match(/<title>Module\s+(\d+[a-z]?)/i)?.[1];
+  assert(titleNumber == null || titleNumber.toLowerCase() === String(module.id).toLowerCase(), file + ' title says Module ' + titleNumber);
   assert(!html.includes('PhD Level Masterclass'), file + ' contains an inflated PhD-level label');
   assert(html.includes('script.js'), `${file} does not load the shared bootstrap`);
   assert(html.includes('article class="content"'), `${file} lacks the protected content layout`);
@@ -111,8 +112,9 @@ for (const module of modules) {
   assert(openSections === closeSections, `${file} has unbalanced <section> tags (${openSections} open vs ${closeSections} close)`);
   const words = html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
   assert(words >= MIN_MODULE_WORDS, `${file} is below the depth floor (${words} words, minimum ${MIN_MODULE_WORDS})`);
-  if (module.id < stats.modules - 1) {
-    assert(html.includes(moduleFile(Number(module.id) + 1)), `${file} next-module link is wrong`);
+  const nextModule = modules[moduleIndex + 1];
+  if (nextModule) {
+    assert(html.includes(moduleFile(nextModule.id)), `${file} next-module link is wrong`);
   }
 }
 
@@ -145,7 +147,7 @@ assert(index.includes(`>${stats.modules}</div>`), 'Homepage metric module count 
 assert(index.includes(`<div class="hero-meta-num">${stats.cases}</div>`), "Homepage case count is stale");
 assert(index.includes(`/ ${stats.modules} Practice Completed`), 'Homepage progress label is stale');
 assert(!/Modules Mastered|mastered/i.test(index), 'Homepage still equates a lightweight check with mastery');
-assert(count(index, /<a href="module-\d{2}\.html" class="mod-card">/g) === stats.modules, `Homepage does not contain exactly ${stats.modules} module cards`);
+assert(count(index, /<a href="module-\d{2}[a-z]?\.html" class="mod-card">/g) === stats.modules, `Homepage does not contain exactly ${stats.modules} module cards`);
 for (const module of modules) {
   assert(index.includes(`href="${moduleFile(module.id)}"`), `Homepage is missing module ${module.id}`);
 }
@@ -200,7 +202,7 @@ const modulesNamedByDrills = new Set(
 const modulesNamedByCases = new Set(
   [...cases.matchAll(/class="module-ref" href="(module-\d{2}\.html)"/g)].map(match => match[1])
 );
-for (const module of modules) {
+for (const [moduleIndex, module] of modules.entries()) {
   const file = moduleFile(module.id);
   if (!fs.existsSync(file)) continue;
   const html = fs.readFileSync(file, 'utf8');

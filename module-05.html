@@ -93,6 +93,10 @@
         <div class="callout-label">The design consequence most teams miss</div>
         <p>Compliance logic does not degrade gracefully. A sequence built on CAN-SPAM's permissiveness does not become "mostly compliant" when it touches an EU contact — it becomes non-compliant for that contact entirely. Therefore <strong>jurisdiction must be a field on the record, evaluated before send</strong>, with different sequences per regime. Telephone outreach adds a further layer: national do-not-call registries, consent rules for automated dialling, and call-recording consent laws that vary between one-party and all-party consent even between US states.</p>
       </div>
+      <div class="callout warning">
+        <div class="callout-label">EU AI Act, Article 50 — transparency duties for AI-assisted selling (class L)</div>
+        <p>Regulation (EU) 2024/1689, Article 50, applies from <strong>2 August 2026</strong> (class L). In plain terms for sellers: <strong>disclose at the first interaction</strong> when a person is interacting with an AI system — B2B email, chat, and voice are in scope, so an AI assistant must not present as a human colleague; and <strong>mark AI-generated or AI-manipulated content</strong> so it is detectable as such. Breach of the transparency duties can draw fines of up to <strong>€15 million or 3% of worldwide annual turnover</strong> (Article 99). Disclosure is a transparency duty, not a marketing permission: in Denmark, §10 of the Marketing Act (<em>Markedsføringsloven</em>) still requires <strong>prior consent</strong> for electronic direct marketing — telling a recipient that AI wrote the message does not make an unconsented send lawful. <strong>Disclosure ≠ permission.</strong> See Module 14 for the fuller block and Module 14A for AI-first selling practice.</p>
+      </div>
       <p>Two operational practices follow. Maintain a suppression list that is never purged and is checked at send time, including opt-outs from every channel and every product line — an unsubscribe from one team's sequence that does not suppress another team's is a compliance failure and a trust failure at once. And keep the evidence: for legitimate-interests programs, the assessment document is the defence; without it, the basis effectively does not exist.</p>
     </section>
 
@@ -156,6 +160,9 @@
       </tbody>
       </table>
       </div>
+      <h3>The hybrid doctrine: AI drafts, humans edit, segments stay small (class V)</h3>
+      <p>Hunter's 2026 analysis of 31 million emails (class V) gives the current shape of AI-assisted outreach — read every figure with its denominator. Sequence reply rate was 4.5% and sales reply rate 3.0%. <strong>Hand-edited messages replied at 5.2% versus 4.4% for fully automated sends.</strong> Adding two personalisation attributes lifted replies from 3.6% to 5.6%. Segment size mattered as much as copy: segments of 21–50 recipients replied at 6.2%, against 2.4% for sends to 500+ recipients. On the receiving side, 69% of surveyed recipients said AI-generated email bothered them. For benchmarking, keep denominators straight: about 0.45% per email sent, 3.43% including follow-ups, and 4.5% per recipient (Belkins / Instantly / Hunter compilations; class V).</p>
+      <p>The doctrine that follows is hybrid, not automated: <strong>AI drafts, a human edits, and segments stay small enough that the edit is real.</strong> Fully automated volume buys the lowest reply rate in the data and spends domain reputation to get it. Treat these as one vendor corpus's observations (class V), not laws — your own segmented reply data outranks them.</p>
       <p>Sequences should have a defined end. A sequence that never terminates is not persistence; it is an unsubscribe request the recipient has to escalate. State the end explicitly in the final message — not as a manipulative "breakup" designed to provoke guilt, but as a genuine close: "I'll stop here. If the timing changes, my details are below."</p>
     </section>
 
@@ -309,6 +316,24 @@
       <p><strong>Immediate action:</strong> Take the last 50 contacts you emailed and add a jurisdiction column. If any are in the EU, UK, or Canada and received the same sequence as your US contacts, stop that sequence today and split it. This is usually a two-hour fix with a very large downside avoided.</p>
       <p><strong>Related modules:</strong> <a href="module-32.html">32 · Segmentation, ICP &amp; Positioning</a>, <a href="module-31.html">31 · Customer &amp; Market Research</a>, <a href="module-07.html">07 · Copywriting &amp; Messaging</a>, and <a href="module-39.html">39 · Revenue Operations, Pipeline &amp; Forecasting</a>.</p>
       <p class="practise-it"><strong>Practise it:</strong> Drill <a href="exercises.html#drill-11">11 · Cold email triple</a>. Case <a href="case-studies.html#case-4">4 · The cold email sequence that beat the discount</a>, <a href="case-studies.html#case-10">10 · The cold call that opened an enterprise discovery process</a>.</p>
+    </section>
+
+    <section id="evidence-grades">
+      <h2>Evidence grades in this module</h2>
+      <p>Grades follow <code>EVIDENCE.md</code>: <strong>R</strong> peer-reviewed research, <strong>L</strong> law or regulator guidance, <strong>V</strong> vendor or practitioner data, <strong>F</strong> practitioner framework, <strong>X</strong> refuted or unsupported claim. Vendor data is cited as observed in one dataset, never as a law; forecasts are grade F.</p>
+      <div class="table-wrapper">
+      <table>
+      <thead><tr><th>Claim</th><th>Grade</th><th>Source</th></tr></thead>
+      <tbody>
+<tr><td>CAN-SPAM: no B2B exemption; penalty up to $53,088 per email (Jan 2025)</td><td><strong>L</strong></td><td>FTC CAN-SPAM business guidance</td></tr>
+<tr><td>GDPR + ePrivacy: lawful basis required; fines up to €20m or 4% of turnover</td><td><strong>L</strong></td><td>GDPR; ePrivacy Directive</td></tr>
+<tr><td>CASL: consent before the first commercial message</td><td><strong>L</strong></td><td>Canada CASL</td></tr>
+<tr><td>Hand-edited 5.2% vs. fully automated 4.4% replies; 2 attributes 3.6%→5.6%; 21–50 recipients 6.2% vs. 500+ 2.4%; 69% bothered by AI email</td><td><strong>V</strong></td><td>Hunter (2026), 31M emails</td></tr>
+<tr><td>Article 50 disclosure at first interaction (incl. B2B email/chat/voice), content marking, from 2 Aug 2026; fines €15M/3%</td><td><strong>L</strong></td><td>Regulation (EU) 2024/1689, Arts. 50 &amp; 99</td></tr>
+<tr><td>Denmark §10: prior consent for electronic direct marketing — disclosure ≠ permission</td><td><strong>L</strong></td><td><em>Markedsføringsloven</em> §10; Forbrugerombudsmanden guidance</td></tr>
+      </tbody>
+      </table>
+      </div>
     </section>
 
   <section id="further-reading">

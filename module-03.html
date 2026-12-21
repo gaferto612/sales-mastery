@@ -105,18 +105,19 @@
       <table>
       <thead><tr><th>Stated cause</th><th>Approx. share of abandoners</th><th>What it really signals</th><th>Fix, in order of cost</th></tr></thead>
       <tbody>
-      <tr><td><strong>Unexpected extra costs</strong> (shipping, tax, fees)</td><td>~48%</td><td>A trust violation, not a price objection. The buyer accepted a price and was shown a different one.</td><td>Show the total early; give a shipping estimator on the product page; make thresholds explicit.</td></tr>
+      <tr><td><strong>Unexpected extra costs</strong> (shipping, tax, fees)</td><td>40%</td><td>A trust violation, not a price objection. The buyer accepted a price and was shown a different one.</td><td>Show the total early; give a shipping estimator on the product page; make thresholds explicit.</td></tr>
       <tr><td><strong>Forced account creation</strong></td><td>~26%</td><td>You asked for a commitment before delivering value.</td><td>Guest checkout with an optional account offer <em>after</em> purchase.</td></tr>
-      <tr><td><strong>Payment security concerns</strong></td><td>~25%</td><td>The page does not look like it can be trusted with a card.</td><td>Recognized payment marks, no layout shifts at payment, a visible returns policy, a real support route.</td></tr>
-      <tr><td><strong>Delivery too slow / unclear</strong></td><td>~23%</td><td>An unresolved question at the moment of commitment.</td><td>Show a date, not a duration. "Arrives Thursday 12th" beats "3–5 business days."</td></tr>
-      <tr><td><strong>Checkout too long or complex</strong></td><td>~22%</td><td>Form burden. Average US checkout carries ~23 form elements against an optimal 12–14.</td><td>Delete fields. Every field is a small tax charged at the moment of highest intent.</td></tr>
+      <tr><td><strong>Just browsing / not ready to buy</strong></td><td>42%</td><td>The largest single category in the current Baymard data — and not a checkout defect. These visitors were never buying today; counting them as fixable leakage inflates every checkout business case.</td><td>Do not chase with checkout fixes. Serve with wishlists, stock alerts, and honest return visits; exclude this group when ranking fixable causes.</td></tr>
+      <tr><td><strong>Payment security / trust concerns</strong></td><td>~19%</td><td>The page does not look like it can be trusted with a card.</td><td>Recognized payment marks, no layout shifts at payment, a visible returns policy, a real support route.</td></tr>
+      <tr><td><strong>Delivery too slow / unclear</strong></td><td>20%</td><td>An unresolved question at the moment of commitment.</td><td>Show a date, not a duration. "Arrives Thursday 12th" beats "3–5 business days."</td></tr>
+      <tr><td><strong>Checkout too long or complex</strong></td><td>17%</td><td>Form burden. Average US checkout carries ~23 form elements against an optimal 12–14.</td><td>Delete fields. Every field is a small tax charged at the moment of highest intent.</td></tr>
       </tbody>
       </table>
       </div>
-      <p>Documented cart abandonment averages around <strong>70%</strong> across studies — roughly 80% on mobile and 66% on desktop. That mobile–desktop gap is the single most reliable early diagnostic available: if your gap is much wider than that, the problem is almost certainly form burden and input friction on small screens rather than intent.</p>
+      <p>The shares above are Baymard Institute's current abandonment-reason data (October 2026; class V): extra costs 40%, slow delivery 20%, long or complicated checkout 17%, trust concerns ~19% — with "just browsing / not ready" at 42% as the largest category overall, excluded from the fixable-reasons ranking. Documented cart abandonment averages around <strong>70%</strong> across studies — roughly 80% on mobile and 66% on desktop. That mobile–desktop gap is the single most reliable early diagnostic available: if your gap is much wider than that, the problem is almost certainly form burden and input friction on small screens rather than intent.</p>
       <div class="callout warning">
         <div class="callout-label">Boundary condition on every benchmark in this section</div>
-        <p>These are class <strong>V/R</strong> aggregates. They differ by category — documented abandonment runs from roughly 53% in pet supplies to 82% in beauty — and by traffic mix. A site running heavy discovery-driven social traffic will abandon more than one running branded search, and neither is "broken." Benchmarks tell you which hypothesis to test first. Your own segmented data tells you whether it was right.</p>
+        <p>These are class <strong>V</strong> aggregates (Baymard, October 2026 vintage). They differ by category — documented abandonment runs from roughly 53% in pet supplies to 82% in beauty — and by traffic mix. A site running heavy discovery-driven social traffic will abandon more than one running branded search, and neither is "broken." Benchmarks tell you which hypothesis to test first. Your own segmented data tells you whether it was right.</p>
       </div>
     </section>
 
@@ -151,7 +152,7 @@
       <tbody>
       <tr><td>Session → Product view</td><td>38%</td><td>42%</td><td>Weak — no specific defect identified; target is aspirational.</td><td>~£310k</td><td>High (navigation rebuild)</td></tr>
       <tr><td>Product view → Add to cart</td><td>7.1%</td><td>8.0%</td><td>Moderate — session replays show 41% of users scroll past the size guide and return to it.</td><td>~£240k</td><td>Medium</td></tr>
-      <tr><td><strong>Cart → Checkout started</strong></td><td><strong>44%</strong></td><td><strong>62%</strong></td><td><strong>Strong — shipping cost first revealed at this step; 48% of surveyed abandoners cite extra costs. Mobile gap is 31 points vs. the documented ~14.</strong></td><td><strong>~£1.42m</strong></td><td><strong>Low (surface shipping earlier)</strong></td></tr>
+      <tr><td><strong>Cart → Checkout started</strong></td><td><strong>44%</strong></td><td><strong>62%</strong></td><td><strong>Strong — shipping cost first revealed at this step; 40% of surveyed abandoners cite extra costs (Baymard, October 2026; class V). Mobile gap is 31 points vs. the documented ~14.</strong></td><td><strong>~£1.42m</strong></td><td><strong>Low (surface shipping earlier)</strong></td></tr>
       <tr><td>Checkout → Purchase</td><td>72%</td><td>78%</td><td>Moderate — 19 form fields against an optimal 12–14; guest checkout already enabled.</td><td>~£390k</td><td>Low–Medium</td></tr>
       <tr><td>90-day repeat</td><td>8%</td><td>14%</td><td>Moderate — no post-purchase sequence exists at all; category supports accessory attach.</td><td>~£680k (LTV effect)</td><td>Medium</td></tr>
       <tr><td colspan="6"><strong>Proposal under review: two new paid channels, +18% sessions.</strong> Applied to the current 1.2% conversion: ~£520k contribution, at £310k incremental media spend and a 4-month payback — <em>and it multiplies through the same 44% cart leak.</em></td></tr>
@@ -260,7 +261,7 @@
       <details><summary>4. A test shows +6% conversion after four days. Should you roll it out?</summary>
       <p>Not on that evidence. Four days is unlikely to reach the pre-registered sample floor, does not cover a full weekly cycle (weekday and weekend traffic differ in composition, not just volume), and stopping when the number looks good is optional stopping — which inflates the false-positive rate to roughly a third for a fixed-horizon design that is peeked at repeatedly. Run to the pre-committed horizon. If you genuinely need to look early, use a sequential design that budgets for interim analyses in advance.</p></details>
 
-      <details><summary>5. Unexpected extra costs drive ~48% of stated abandonment. Why is this a trust problem rather than a price problem?</summary>
+      <details><summary>5. Unexpected extra costs drive 40% of stated abandonment (Baymard, October 2026; class V). Why is this a trust problem rather than a price problem?</summary>
       <p>Because the buyer had already accepted a price. They evaluated a number, decided it was acceptable, invested effort, and were then shown a different number at the moment of commitment. The emotional content is not "too expensive" but "I was misled" — which is why discounting rarely fixes it while transparency does. It also explains why the fix is cheap: showing shipping and tax on the product or cart page costs almost nothing and removes the violation entirely, whereas subsidising shipping costs margin on every order forever.</p></details>
     </section>
 
@@ -280,6 +281,23 @@
       <p class="practise-it"><strong>Practise it:</strong> Case <a href="case-studies.html#case-1">1 · The dropshipper who lost on margin and won on retention</a>, <a href="case-studies.html#case-6">6 · The course creator who scaled the wrong thing</a>, <a href="case-studies.html#case-9">9 · The viral TikTok and what came after</a>.</p>
     </section>
 
+    <section id="evidence-grades">
+      <h2>Evidence grades in this module</h2>
+      <p>Grades follow <code>EVIDENCE.md</code>: <strong>R</strong> peer-reviewed research, <strong>L</strong> law or regulator guidance, <strong>V</strong> vendor or practitioner data, <strong>F</strong> practitioner framework, <strong>X</strong> refuted or unsupported claim. Vendor data is cited as observed in one dataset, never as a law; forecasts are grade F.</p>
+      <div class="table-wrapper">
+      <table>
+      <thead><tr><th>Claim</th><th>Grade</th><th>Source</th></tr></thead>
+      <tbody>
+<tr><td>Extra costs 40%, slow delivery 20%, long/complicated checkout 17%, trust ~19%; just browsing/not ready 42% (largest category)</td><td><strong>V</strong></td><td>Baymard Institute (October 2026)</td></tr>
+<tr><td>Average cart abandonment ~70% (~80% mobile, ~66% desktop)</td><td><strong>V</strong></td><td>Baymard Institute aggregates</td></tr>
+<tr><td>Average checkout ~23 form elements vs. optimal 12–14; ~35% recoverable gain from redesign</td><td><strong>V</strong></td><td>Baymard Institute checkout usability testing</td></tr>
+<tr><td>Median SaaS CAC payback ~16 months (2025)</td><td><strong>V</strong></td><td>KeyBanc / Benchmarkit / Bessemer / ChartMogul / OpenView compilations</td></tr>
+<tr><td>Funnel expected-value ranking by constrained stage</td><td><strong>F</strong></td><td>Author's diagnostic framework (worked examples are illustrative)</td></tr>
+      </tbody>
+      </table>
+      </div>
+    </section>
+
   <section id="further-reading">
     <h2>Further reading</h2>
     <ul>
@@ -287,7 +305,8 @@
       <li>Short, J., Williams, E. &amp; Christie, B. (1976). <em>The Social Presence of Communication</em>. Wiley. — Social presence theory for mediated communication.</li>
       <li>Derks, D., Fischer, A.H. &amp; Bos, A.E.R. (2008). <em>The role of emotion in computer-mediated communication</em>. Computers in Human Behavior, 24(3), 766-785. — Emotional cues in digital communication.</li>
       <li>Miles, S. (2013). <em>Social media and its impact on authentic self-presentation</em>. Sociological Research Online, 18(2). — Authenticity in professional digital presence.</li>
-      <li>Blumberg, D.F. (2012). <em>LinkedIn for Sales</em>. LinkedIn Press. — Note: include with caveat that vendor-sponsored research requires independent verification.</li>
+      <li>Baymard Institute (2026). <em>Cart abandonment rate statistics</em> and checkout usability research (October 2026 vintage). baymard.com — Source of the abandonment-reason shares in Table 2 (class V).</li>
+      <li>Benchmarkit (2025). <em>2025 SaaS benchmarks</em>. benchmarkit.ai — CAC payback and related medians cited in §5 (class V; survivor-biased vendor survey).</li>
       <li>Darr, A. (2006). <em>Selling Technology</em>. Cornell University Press. — Sociological study of how technical sales negotiations unfold.</li>
     </ul>
   </section>

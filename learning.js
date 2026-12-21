@@ -4,7 +4,7 @@ const {modules,paths,capstones,research={},assessments={},levels=[],stats={modul
 const STATE_KEY='salesMasteryLearningState';
 const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
 const write=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
-const currentId=()=>(location.pathname.match(/module-(\d+)\.html/)||[])[1]||null;
+const currentId=()=>(location.pathname.match(/module-(\d+[a-z]?)\.html/)||[])[1]||null;
 const byId=id=>modules.find(item=>item.id===id);
 const bookmarks=()=>read('salesMasteryBookmarks',[]);
 const notes=()=>read('salesMasteryNotes',{});
@@ -415,7 +415,7 @@ function sidebar(){const aside=document.querySelector('.sidebar');if(!aside||asi
 
 function decorateCards(){
   document.querySelectorAll('.mod-card').forEach(card=>{
-    const id=(card.getAttribute('href')?.match(/module-(\d+)\.html/)||[])[1],item=byId(id);
+    const id=(card.getAttribute('href')?.match(/module-(\d+[a-z]?)\.html/)||[])[1],item=byId(id);
     if(!item)return;
     const lvl=moduleLevel(id),rev=reviewStatus(id),st=moduleState(id);
     card.dataset.module=id;
