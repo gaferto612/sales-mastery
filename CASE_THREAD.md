@@ -1,4 +1,4 @@
-# The Brayford Thread — one deal, forty-four modules
+# The Brayford Thread — one deal, forty-eight modules
 
 This is the continuity reference for the case thread that runs through every module. Each
 module contains an **"Applied to the Brayford deal"** box showing how that module's specific
@@ -104,7 +104,7 @@ Weeks are counted from first contact. This is the spine every module box refers 
 | **8** | Tom asks a chatbot to compare vendors before writing requirements. Stafford ranks first on published reporting documentation; Cadence ranks third, described as "AI-powered scheduling" and credited with a real-time audit export it does not have | 14A, 32 |
 | **9** | Tom writes requirements. Reporting weighted 25%, which favours Stafford. Graham Hale privately objects. Alex walks the chatbot output with Tom and Priya, correcting the audit claim against Cadence first, and leaves the validation pack (06:40 mechanism, API prerequisite, pricing structure, comparables with limits) | 06, 23, 14A |
 | **12** | Business case built *with* Priya using Brayford's own numbers | 34, 19 |
-| **14–20** | **The stall.** Agreement, no movement. Six weeks. Nothing is wrong with the case | **09**, 21, 27 |
+| **14–20** | **The stall.** Agreement, no movement. Six weeks. Nothing is wrong with the case | **09**, 21, 27, 13A |
 | **16** | Alex asks Tom the question he has been avoiding. Tom admits he has no route to Elaine | 27, 23 |
 | **18** | **Dev Osei surfaces.** IG review nobody had scheduled. Would have killed it at signature | 06, 38 |
 | **20** | Nadia Kaur enters with a 15% savings mandate. Security pack already sent in week 12 | 24, 08 |
@@ -114,10 +114,24 @@ Weeks are counted from first contact. This is the spine every module box refers 
 | **31** | Go-live at Brayford Ridge | 11 |
 | **Month 6** | First value confirmed. Expansion decision | 11, 17 |
 | **Month 14** | **Priya leaves.** Successor inherits a cost line with no context | 11, 27 |
-| **Month 15** | Successor asks a chatbot whether the incumbent is worth renewing. Cadence's citable record (dated mechanism page, IG documentation, published pricing) holds; Alex's hybrid outreach offers a line-by-line validation meeting, including where year one fell short | 14A, 11 |
+| **Month 15** | Successor asks a chatbot whether the incumbent is worth renewing. Cadence's citable record (dated mechanism page, IG documentation, published pricing) holds; Alex's hybrid outreach offers a line-by-line validation meeting, including where year one fell short | 14A, 11, 05A |
 | **Month 18** | Renewal and expansion to all 18 sites | 11, 37 |
+| **Month 20** | Danish pilot (Module 43) succeeds at a municipal care provider; the municipality folds workforce scheduling into a framework tender above the DKK 1,611,360 threshold. Cadence classifies (Part II), scores the bid/no-bid card, and bids one lot with a Danish support subcontractor — the relationship-led Brayford playbook is explicitly set aside under §2 equal treatment | 44 |
+| **Danish pilot, Month 4** (parallel scenario, Module 43) | Cadence pilots selling to Danish private care operators. Alex Rowe leads. UK outreach habits are unlawful here: cold email/InMail = electronic post requiring prior consent (Markedsføringsloven §10(1)). Pilot opens via public content, association briefing, permission-first referrals and §10(4)/(6)-compliant calls. First Danish meeting maps finance approver + data-protection reviewer immediately (decision lines "not always obvious"); audit-export limitation disclosed unprompted; generic green claim deleted before sending (§13/blacklist). Brayford facts unchanged. | 43 |
+
+### Module 44 addition — Danish municipal framework pursuit
+
+Cadence's Danish municipal framework pursuit: one-lot bid, Danish implementation/support partner as declared subcontractor, pilot results cited as reference with limits; reporting weakness disclosed in the bid document (quality response), not in conversation; price tested against 2027 labour-clause costs. No outcome recorded yet (bid pending at module's close).
+
+### Module 13A addition — the CRM record vs belief (Weeks 12–20)
+
+At week 14 the CRM, scored three-state, shows Metrics confirmed, Economic Buyer assumed (Elaine named, no meeting, Tom deflecting), Paper Process unknown (Dev/IG unscheduled) — Best Case at base rate, while Alex forecasts Most Likely. The week 14–20 stall is an uninspected record. The week 16 economic-buyer-access question and week 18 Dev surfacing are the inspection actions Table 2 thresholds would have forced at week 14. The signed scope (£312k/4 sites) follows facts readable in the record by week 14.
 
 ---
+
+### Module 05A addition — Month 15 sales room
+
+**Month 15 (05A):** Alex multi-threads the renewal through a digital sales room rather than asking Tom for a group call Tom cannot assemble. Room: Learn = 06:40-mechanism video in Brayford's numbers (£2.4m, ~26 shifts/week, 1.8×); Align = ninety-second video to Priya's successor ("what your predecessor verified line by line, including where year one fell short"), business case rebuilt with year-one actuals, mutual action plan with buyer-owned milestones; Decide = renewal pricing with the £510k expansion priced separately, Marlow implementation note, Dev Osei's governance documentation, honest Stafford reporting comparison (Cadence audit export still ~2 hrs/month manual reconciliation). Sam Whitfield records a one-minute pilot-site clip. Pre-set thresholds: successor opens business case twice (week 1); Tom views reporting comparison 3× and forwards the room (two new contacts); Elaine's side opens pricing day 9 and returns day 11 → validation call, not a stage change; six quiet days → check-in video learns the successor awaits a capital-committee date. Forecast moves on recorded buyer behaviour.
 
 ## 5. The numbers
 
@@ -188,5 +202,5 @@ and modules must not pretend otherwise:
 ## 8. Maintenance
 
 If a module box adds a stakeholder, a date, or a number, record it here in the same edit.
-Continuity across forty-four modules is only achievable if this file is the single source of
+Continuity across forty-eight modules is only achievable if this file is the single source of
 truth — a contradiction between two modules is a defect, not a variation.

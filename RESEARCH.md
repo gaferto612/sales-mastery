@@ -1,7 +1,7 @@
 # Research standard
 
 Every claim in this course carries an evidence class. The classes are defined once, here,
-and used consistently in all forty-four modules (178 assessment questions):
+and used consistently in all forty-eight modules (202 assessment questions):
 
 | Class | Meaning | Permitted use | Failure mode when misused |
 |-------|---------|---------------|---------------------------|
@@ -143,6 +143,35 @@ Cited in modules only with their population and limitations stated:
 - Dietvorst, Simmons &amp; Massey, Algorithm Aversion (*Journal of Experimental Psychology: General*, 2015): https://psycnet.apa.org/doi/10.1037/xge0000033
 - Peppard, Ward &amp; Daniel, Managing the Realization of Business Benefits from IT Investments (*MIS Quarterly Executive*, 2007): https://aisel.aisnet.org/misqe/vol6/iss1/3/
 - Hochstein et al., Customer success management, customer health, and retention in B2B industries (*International Journal of Research in Marketing*, 2023): https://doi.org/10.1016/j.ijresmar.2023.09.002
+
+### Danish and EU selling law (2026 additions — Modules 43/44, 05A, 13A)
+
+- Markedsføringsloven, LBK nr 1420 af 02/12/2024 (§§2, 10, 13, 37) — prior-consent regime for electronic direct marketing (L): https://www.retsinformation.dk/api/pdf/246620
+- Forbrugerombudsmanden, Spamforbuddet guidance (updated Dec 2026) — social inbox messages/tags/notifications as electronic post; consent-requests are marketing (L, regulator interpretation): https://forbrugerombudsmanden.dk/media/1czlccaz/spamvejledningen-2026.pdf
+- Datatilsynet (June 2023), Vejledning om direkte markedsføring — legitimate interest never replaces §10 consent; absolute objection/suppression (L): https://www.datatilsynet.dk/Media/638237218449834564/Vejledning%20om%20direkte%20markedsf%C3%B8ring.pdf
+- Forbrugerombudsmanden (1 Jul 2026), environmental-marketing rules from 27 Sep 2026 — generic/offset green claims always misleading (L): https://forbrugerombudsmanden.dk/pressemeddelelser/2026/20260701-nye-regler-om-miljoemarkedsfoering-fra-september-2026-forbrugerombudsmanden-reviderer-anbefalinger-til-virksomheders-markedsfoering
+- Udbudsloven, LBK nr 116 af 03/02/2025 (§§9-11, 30, 95-100) + KFST thresholds 2026-27 (municipal DKK 1,611,360; state DKK 1,044,400; light regime DKK 5,595,000; works DKK 40,313,840) (L): https://www.retsinformation.dk/eli/lta/2025/116/pdf · https://kfst.dk/udbud/regler-og-lovgivning/taerskelvaerdier
+- KFST (10 Dec 2026), Tilbudsloven repealed 1 Jul 2027; labour clauses 1 Jan 2027 (LOV nr 1290 af 15/12/2026) (L): https://kfst.dk/pressemeddelelser/2026/20261210-folketinget-ophaever-tilbudsloven-og-indfoerer-krav-om-loen-og-arbejdsvilkaar
+- Frederiksberg Kommune, How to Become a Supplier — ESPD preliminary proof, EAN e-invoicing, supplier lists = exposure not commitment (L): https://www.frederiksberg.dk/en/business/tendering-and-procurement/how-to-become-a-supplier
+- WorkinDenmark, Workplace culture in Denmark — flat/partly invisible hierarchy, 37-hour week, punctuality, independence (official guidance): https://www.workindenmark.dk/working-in-denmark/workplace-culture-in-denmark
+- Ministry of Immigration and Integration (Sep 2025), International Migration: Denmark (Statistics Denmark Tables 3.1-3.2) — population 5,992,734; Syria/Iraq/Lebanon origin 109,696 combined (official statistics): https://uim.dk/media/ayrhzyxl/international-migration-denmark-2025.pdf
+- EU AI Act Annex III point 4(b) — worker monitoring/evaluation AI high-risk, duties from 2 Dec 2027 (L): https://artificialintelligenceact.eu/annex/3/
+- Datatilsynet (Apr 2024), recording of telephone conversations — inform first, purpose, deletion (L): https://www.datatilsynet.dk/
+
+### Social, video and CRM operating evidence (2026 additions — Modules 05A/13A)
+
+- PhantomBuster (Dec 2025), State of Sales on LinkedIn for 2026 — top performers <25 requests/week vs 100+; 56%/10% CRM integration (V): https://phantombuster.com/blog/outbound-sales/linkedin-sales-statistics-selling-strategy/
+- LinkedIn/Ipsos (2026), The Trust Advantage — 18% more signals tracked by top performers; 86%/45% trust gap (V): https://business.linkedin.com/sell/resources/the-trust-advantage
+- Vidyard (2025), Future of Revenue (n>650) — video revenue-measurers 47/44/35/27%; 22% measure nothing (V): https://www.vidyard.com/press-releases/vidyard-releases-the-future-revenue-report-revealing-untapped-pipeline-and-revenue-potential-for-gtm-teams/
+- SalesHood (2026), Signals Behind Winning Deals (50,000 rooms) — 16 repeat visits; 7+ contacts → 7x engagement; pricing 72% (V): https://saleshood.com/blog/signals-behind-winning-deals/
+- Revspire/Flowla (2026) — ~48% of deal rooms never engaged; active-room win 35% vs 28% (V): https://www.revspire.io/research/sales-enablement-statistics
+- Salesforce (2026), State of Sales 7th ed. (n=4,050) — disconnected systems 51%; cleansing 74%; hygiene 79% vs 54% (V): https://www.salesforce.com/news/stories/state-of-sales-report-announcement-2026
+- HubSpot (2026), State of Sales — 72% incomplete revenue data; 43% lose 6-10h/month reconciling (V): https://blog.hubspot.com/sales/AI-in-sales
+- Gartner (May 2026, n=210 CSOs) — AI saves 4.8h/week; 72% low reinvestment (V): https://www.gartner.com/en/newsroom/press-releases/2026-07-28-gartner-predicts-ai-agents-will-outnumber-sellers-10-to-1-by-2028-yet-fewer-than-40-percent-of-sellers-will-say-agents-improved-productivity
+- Gong Labs (2024, 1M+ opportunities) — AI deal guidance +35% win association, no controls (V): https://www.coffee.ai/articles/meddpicc-success-rate-benchmarks/
+- Salesforce Trailhead / HubSpot Academy — CRM operating practice paths (F): https://trailhead.salesforce.com/ · https://academy.hubspot.com/
+
+Legal figures in Modules 43/44/05A/13A were verified against the official sources above on 2026-12-21; scheduled recheck before the 2027 changes (labour clauses 1 Jan 2027, Tilbudsloven repeal 1 Jul 2027, Annex III duties 2 Dec 2027).
 
 ## Maintenance rule
 

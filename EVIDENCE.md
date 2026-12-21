@@ -525,6 +525,88 @@ Source: <https://hunter.io/the-state-of-cold-email>
 
 ---
 
+## 17. Denmark: consent-first outreach, GDPR layering, green claims, culture
+
+**[L] Markedsføringsloven §10 (LBK nr 1420 af 02/12/2024, Gældende).** §10(1): no electronic-post/automated-call/fax direct marketing without **prior consent**; withdrawal easy and free. §2 no. 14: consent = voluntary, specific, informed, unambiguous. §2 no. 15: electronic post = stored-until-retrieved messages — inbox messages count. §10(2) soft opt-in: address from a sale → own **similar** products only, opt-out at collection **and** every contact. §10(3): identifiable marketing, clear terms, unconcealed sender, compliant links, stop address. §10(4)/(6): other channels to natural persons — trader/CPR opt-outs bind, first-contact opt-out information, easy free opt-out. §13: document factual-claim accuracy. §37(3): §10 breach finable (§37(7) weighs duration/extent).
+Sources: <https://www.retsinformation.dk/api/pdf/246620>
+
+**[L — regulator interpretation] Forbrugerombudsmanden spam guidance (Dec 2018, updated Dec 2026).** Ban covers **all recipients** (companies, authorities; info@ = named employee). Social private messages/notifications/tags/addressed comments are electronic post; feed posts/stories/likes are not. Consent-request messages are themselves marketing; following/liking ≠ consent. Service vs marketing turns on purpose/content — promotional additions convert service mail into marketing. Sender must document consent (who/when/text/channel); bought consents keep the buyer responsible.
+Sources: <https://forbrugerombudsmanden.dk/media/1czlccaz/spamvejledningen-2026.pdf>, <https://forbrugerombudsmanden.dk/pressemeddelelser/2026/20261215-forbrugerombudsmanden-har-opdateret-spamvejledningen>
+
+**[L] Datatilsynet direct-marketing guidance (June 2023).** Direct marketing includes collection, selection, sharing and profiling for outreach. ePrivacy Art. 13(1) is implemented partly via §10; processing violating other law ordinarily breaches GDPR Art. 5(1)(a). **Legitimate interest does not replace §10 consent**: §10-consent marketing pairs with GDPR consent (Art. 6(1)(a)); §10(2) may pair with legitimate interest only if its conditions hold; a §10(2) opt-out ends LI processing (Art. 21(3)). LI requires a pre-documented purpose–necessity–balancing assessment. Objection (Art. 21) = stop + suppress everywhere. CVR Act §19 bars marketing use of protected CVR details.
+Source: <https://www.datatilsynet.dk/Media/638237218449834564/Vejledning%20om%20direkte%20markedsf%C3%B8ring.pdf>
+
+**[L] Green claims from 27 Sep 2026 (ECGT).** Always misleading: sustainability labels without certification/public authority (Annex 1 no. 2a); generic claims (miljøvenlig/klimavenlig/grøn) without recognised excellent performance (no. 4a); whole-product/company claims for one aspect (no. 4b); offset-based neutral/reduced/positive CO2 claims (no. 4c). Future-performance claims need verifiable commitments in a detailed, independently checked plan (§5(2) no. 12). §§5–6/§8 and §13 apply beyond the blacklist.
+Source: <https://forbrugerombudsmanden.dk/pressemeddelelser/2026/20260701-nye-regler-om-miljoemarkedsfoering-fra-september-2026-forbrugerombudsmanden-reviderer-anbefalinger-til-virksomheders-markedsfoering>
+
+**[L — official statistics] Population (1 Jan 2025).** Total 5,992,734; immigrants/descendants 977,180 (16%); MENAP+Türkiye 304,363 (5%); Syria 46,064, Iraq 35,173, Lebanon 28,459 (combined 109,696). Addressable market = the far smaller seller/founder subset; no mass-market claim without Eurostat-grade sourcing.
+Source: <https://uim.dk/media/ayrhzyxl/international-migration-denmark-2025.pdf> (Statistics Denmark Tables 3.1–3.2)
+
+**[L — official guidance / F] Danish workplace culture.** WorkinDenmark: flat, partly invisible hierarchy; decision lines not always obvious (ask who the immediate manager is); team-based work; 37-hour Mon–Fri week; punctuality important; high independence with proactive problem-raising; informal first-name tone incl. leaders; status humility. Course consequence (F): map decision lines by name, agenda + 24-hour written summary, modest §13-documented claims; consensus/directness/self-promotion tendencies are hypotheses to verify in the room, never individual predictions.
+Source: <https://www.workindenmark.dk/working-in-denmark/workplace-culture-in-denmark>
+
+**Course consequence:** Module 43 teaches classify-before-sending (§10 class + filed evidence), suppression-proof objection handling, specific documented claims, and the 48-term Arabic–Danish–English glossary. Legal content is educational, verified 2026-12-21, and must be rechecked against official sources before republication.
+
+---
+## 18. Danish public procurement: law-grade operating rules (Module 44)
+
+Module 44's claims are Grade L (statute and official guidance) except the bid/no-bid scorecard, a course framework graded F. Thresholds are the KFST-published EU thresholds in force from 1 January 2026 (Commission Regulations 2025/2150/EU, 2025/2151/EU, 2025/2152/EU, 2025/2487/EU): ordinary goods/services DKK 1,044,400 (state) and DKK 1,611,360 (regional/municipal and bodies governed by public law); light regime (Part III) DKK 5,595,000; works DKK 40,313,840; utilities goods/services DKK 3,222,720; concessions DKK 40,313,840; lots DKK 596,800 / DKK 7,460,000. Verified against KFST on 2026-12-21. Because §9 revises §§6–8 thresholds biennially, the module teaches checking KFST rather than memorising statute figures, and records source+date with every threshold.
+
+Statute anchors (LBK nr 116 af 03/02/2025): §1 purpose (best use of public funds through effective competition); §2 equal treatment, transparency, proportionality and the ban on favouring design; §30 value excl. VAT including options/extensions/prizes; §§10–11 Parts IV (clear cross-border interest) and V (≥ DKK 500,000 excl. VAT); §§95–100 frameworks (max 4 years; direct award §§98–99; reopened competition §100). Notice-level mechanics (exclusion §§134a–137, self-cleaning §138, serviceattest ≤6 months, two years' accounts, Klagenævnet for Udbud deadlines) are taken from a real udbud.dk notice (Aarhus Kommune 00240163-2025) and labelled notice-stated. Supplier-practice claims (ESPD as preliminary proof, EAN e-invoicing via virk.dk, supplier lists as exposure without commitment, consortium advice) follow Frederiksberg Kommune's official supplier guide. Dated 2027 content: labour clauses from 1 Jan 2027 and Tilbudsloven repeal 1 Jul 2027 (LOV nr 1290 af 15/12/2026; KFST press release 2026-12-10), with scheduled re-verification. The module carries a visible "educational, not legal advice" note; illustrative figures in the practice exemplar are labelled illustrative and never presented as law.
+## 19. Social, video and sales rooms: relevance density, measured presence
+
+**Grade V (vendor/analyst data) throughout, except the Danish law (L).** PhantomBuster, *State of Sales on LinkedIn for 2026* (December 2025): top performers (≥5 meetings/month) send fewer than 25 connection requests per week with manual relevance checks, against 100+ for average performers; daily extensive AI users were 3.5× more likely to book >5 qualified meetings/month (correlational); 56% of teams lack CRM integration, 10% fully integrated. LinkedIn/Ipsos, *The Trust Advantage* (875 sellers, seven markets; ~900 buyers): top performers track 18% more buying signals; 86% of buyers say expertise drives trust but only 45% find sellers trustworthy; 88% value seller engagement most mid-journey. This converges with §16's Hunter segment economics (21–50 recipients at 6.2% vs 2.4% at 500+): relevance density beats volume in every channel measured.
+
+**Video (V).** Vidyard, *Future of Revenue* (April 2025; n>650 senior US/CA professionals, ±3.8%): 93% of video-using GTM leaders report positive results; among revenue-KPI measurers, 47% hit targets more easily, 44% improved funnel conversion, 35% higher win rates, 27% shorter cycles — while 22% measure video not at all and 35% track usage, not revenue. Self-reported and self-selected: association, not causation. Course rule: measure replies, meetings and wins with denominators; views are diagnostics.
+
+**Digital sales rooms (V).** SalesHood (50,000 rooms, ~$1B influenced pipeline): high-performing rooms average 16 repeat buyer visits; 7+ buyer contacts → ~7× single-threaded engagement (69% of deals have ≤3 contacts); content engagement pricing/commercial 72%, implementation 65%, business case 50%, product 36%, case studies 10%; personalised video ≈3× platform-average engagement (vendor composite). Revspire (~40 companies, Oct 2025–Sep 2026): active-room deals win 35% vs 28%. Flowla (30,000+ rooms): ~48% of rooms never engaged. All self-selected platform/customer data — engagement thresholds are forecast signals that trigger conversations, not proof rooms cause wins.
+
+**Danish social law (L).** *Markedsføringsloven* §10(1) requires prior consent for electronic post for direct marketing (§10(2): narrow own-similar-products exception for existing customers). The Forbrugerombudsmanden's updated spam guidance (December 2026) reads the prohibition to cover social-media messages, tags and notifications, protecting companies and public authorities as well as consumers; asking for consent is itself marketing; consent must be documented. The social-media applications are the regulator's interpretation and are labelled as such. Module 05A applies §10 to social channels; Module 43 treats it in depth.
+
+**Refused as evidence:** denominator-free vendor multiples ("200–300% more replies" from video; rooms "30% bigger, 36% faster") — no sample, denominator or control. Marketing-grade; quoted in Module 05A only as examples of what not to cite.
+
+---
+
+## 20. CRM data quality and forecast inspection: hygiene before agents
+
+**[V] Salesforce, *State of Sales* 7th ed. (n=4,050, 22 countries incl. Denmark;
+fielded Aug–Sep 2025, published 3 Feb 2026).** **51%** of leaders with AI say
+disconnected systems slow AI initiatives; **74%** focus on data cleansing; high
+performers prioritise hygiene **79% vs 54%**. Average seller **40%** of time selling
+(Gen Z 35%, ~2h/week manual entry). Vendor survey — Salesforce sells Agentforce;
+direction converges with HubSpot/Gartner/McKinsey, magnitudes vendor-observed.
+Source: <https://www.salesforce.com/news/stories/state-of-sales-report-announcement-2026>
+
+**[V] HubSpot 2026 (1,000+ US decision-makers; 300+ global revenue leaders).**
+**72%** say tools cannot access complete accurate revenue data; **43%** lose
+6–10h/month reconciling (22% lose 11–20h). Source: <https://blog.hubspot.com/sales/AI-in-sales>
+
+**[V] Forecast reality.** Median quarterly miss **13–17%**, ~**7%** of teams at 90%+,
+improvement **~3pp since 2020** (Gartner/Forrester 2025 as secondarily reported; no
+primary methodology published for the 3pp — quote as "reported", always with the
+accuracy definition: taken when, vs what, horizon, tolerance). Vendor "95% accuracy"
+typically denotes a tolerance band, not accuracy.
+
+**[V] Signals.** MAPs 35% vs 28%, 20–35d faster, buyer-owned milestones 20%,
+security most delayed 34% (Revspire). DSRs: 16 repeat visits, 7+ contacts → 7×
+engagement, ~48% never engage (SalesHood). CI guidance +35% win association, no
+controls; credible mechanism is 100% coverage vs 5–10% manual review (Gong Labs 2024).
+
+**[L] Legal floor for CRM AI.** GDPR: documented lawful basis per source; objection
+to direct marketing absolute with cross-system suppression; legitimate interest does
+not replace Markedsføringsloven §10 consent. Article 50 disclosure for buyer-facing
+AI from 2 Aug 2026. Worker monitoring/evaluation AI is Annex III 4(b) high-risk;
+duties deferred to 2 Dec 2027 (Reg. (EU) 2026/1744); workplace emotion recognition
+prohibited now. Danish recording: inform first, purpose/basis, opt-out or active
+consent for training, fixed deletion (Datatilsynet, Apr 2024).
+
+**Course consequence:** Module 13A operationalises Modules 23/39 — buyer-evidence
+gates with expiry, threshold-derived forecast categories, layered coverage, Brier
+publication, send-time suppression, and a Mon/Wed/Fri cadence. AI-saved time
+(Gartner n=210: 4.8h/week, 72% low reinvestment, V) is reinvested by name or it
+evaporates.
+
+---
 ## Maintenance
 
 When a module states a number, that number belongs here with its class letter, its source,
